@@ -13,8 +13,12 @@
   --on-dark-muted: #a7bcc2;
   --line-on-dark: #fff5ee33;
   --dots: #0067de;
-  /* Degradado ligero estilo LIFTOFF, solo en claro */
-  --fondo: linear-gradient(180deg, #fffaf6 0%, #fff5ee 40%, #dde6ea 100%);
+  /* Figma (22 dic, ~16:20): el claro ya no lleva degradado de fondo. Solo el inicio en celular conserva uno. */
+  --fondo: #fffaf6;
+  --fondo-inicio-celular: linear-gradient(180deg, #fffaf6 0%, #fff5ee 40%, #dde6ea 100%);
+  --franja-buscador: #a7bcc2;  /* paso 2, computadora; celular: #798E91 */
+  --franja-buscador-celular: #798e91;
+  --pie: #0067de;
   --texto-grad: linear-gradient(90deg, #0067de, #01293f);
   --skeleton: #efe6dd;
   --skeleton-hi: #f9f2eb;
@@ -27,6 +31,8 @@
   --line: #1f4256;
   --dots: #0067de;
   --fondo: #00131d;            /* sólido, sin degradado */
+  --fondo-inicio-celular: #00131d;
+  --pie: #0067de;
   --texto-grad: linear-gradient(90deg, #e55c41, #fff5ee);
   --skeleton: #0b2a3b;
   --skeleton-hi: #12384d;
