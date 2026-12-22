@@ -1,0 +1,57 @@
+/* Pantalla de Café · Figma 1238:5392 (computadora), 1238:6007 (celular) */
+.enc-nav a.active{position:relative}.enc-nav a.active::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent)}
+.cf-hero{padding-bottom:40px}.cf-entrega{display:flex;gap:24px;margin-top:32px}
+.cf-radio{display:flex;align-items:center;gap:12px;width:196px;height:56px;padding:0 20px;background:none;border:1.5px solid var(--ink-muted);border-radius:var(--radius-sm);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;opacity:.9}
+.cf-radio i{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;flex:none}
+.cf-radio.on{border:2px solid var(--ink);opacity:1}.cf-radio.on i{background:var(--ink)}.cf-radio.on i::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--surface)}
+.cf-foto{aspect-ratio:526/372}
+.cf-tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.cf-tabs-in{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}.cf-tabs-in::-webkit-scrollbar{display:none}
+.cf-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:18px 0 16px;font:inherit;font-size:18px;color:var(--ink-muted);cursor:pointer;white-space:nowrap}
+.cf-tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.cf-tablero{margin-top:32px;background:#00131d;color:var(--on-dark);border-radius:var(--corte);padding:32px 40px 36px}
+:root[data-tema='oscuro'] .cf-tablero{background:var(--surface-alt)}
+.cf-tablero-top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;color:var(--amber);padding-bottom:28px}.cf-tablero-top span:last-child{color:var(--on-dark-muted)}
+.cf-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}.cf-col{display:flex;flex-direction:column;gap:40px}
+.cf-sec-cab{display:flex;align-items:baseline;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line-on-dark);min-height:44px}
+.cf-cod{font-size:13px;letter-spacing:.2em;color:var(--amber);min-width:32px}.cf-sec-cab h3{font-size:24px;font-weight:500;letter-spacing:-.02em;flex:1;color:inherit}
+.cf-tam{display:grid;grid-template-columns:repeat(2,64px);font-size:13px;letter-spacing:.15em;color:var(--on-dark-muted);text-align:right;margin-right:44px;text-transform:uppercase}
+.cf-sec ul{list-style:none;margin:0;padding:0}
+.cf-fila{display:grid;grid-template-columns:1fr auto 44px;align-items:center;column-gap:8px;min-height:60px;border-bottom:1px solid var(--line-on-dark);padding:10px 0}
+.cf-fila:last-child{border-bottom:0}
+.cf-nom{display:grid;gap:2px;font-size:18px}.cf-nom small{font-size:14px;color:var(--on-dark-muted)}
+.cf-precios{display:grid;grid-auto-flow:column;grid-auto-columns:64px;justify-items:end;font-size:18px;letter-spacing:.1em;white-space:nowrap}.cf-precios.dos{grid-auto-columns:80px}.cf-precios b{font-weight:700}
+.cf-mas{width:28px;height:28px;justify-self:end;display:grid;place-items:center;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;border-radius:50%}
+.cf-mas.cant{background:var(--accent);color:var(--on-accent);font:inherit;font-size:14px}.cf-mas.vacio{pointer-events:none}
+.cf-aviso{grid-column:1/-1;margin:8px 0 0;font-size:14px;color:var(--amber)}
+.cf-acomp{padding:72px 0 48px}.cf-acomp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+.cf-acomp h2{font-size:clamp(32px,3.4vw,48px);letter-spacing:-.03em;font-weight:500}.cf-acomp-top p{font-size:16px}
+.cf-acomp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:start}.cf-acol{display:flex;flex-direction:column;gap:40px}
+.cf-acomp .cf-sec-cab{border-bottom:1px solid var(--line)}.cf-acomp .cf-cod{color:var(--ink-muted)}.cf-acomp .cf-sec-cab h3{color:var(--ink)}
+.cf-acomp .cf-fila{border-bottom:1px solid var(--line)}.cf-acomp .cf-fila:last-child{border-bottom:0}.cf-acomp .cf-nom small{color:var(--ink-muted)}
+.cf-foto2{width:100%;aspect-ratio:416/434;object-fit:cover;border-radius:var(--corte)}
+.cf-pedido{position:sticky;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line)}
+.cf-pedido-in{display:flex;align-items:center;gap:24px;min-height:88px}.cf-ped-txt{flex:1;display:grid;gap:2px;font-size:17px}.cf-ped-txt small{font-size:14px;color:var(--ink-muted)}
+.cf-ped-total{font-size:30px;font-weight:400;letter-spacing:-.02em}.cf-pedido .btn{min-width:196px}
+.cf-nota{margin:0;padding:0 var(--margen) 14px;text-align:right;font-size:14px;color:var(--ink-muted)}
+@media(max-width:760px){
+.cf-hero{padding-bottom:24px}.cf-entrega{gap:16px;margin-top:24px}.cf-radio{flex:1;width:auto;padding:0 16px}.cf-foto{display:block!important;margin-top:8px;aspect-ratio:350/222}
+.cf-tabs-in{gap:24px}.cf-tabs button{font-size:17px}
+.cf-tablero{padding:24px 20px 28px;margin-top:24px}.cf-tablero-top{padding-bottom:20px}
+.cf-cols,.cf-col,.cf-acomp-grid,.cf-acol{display:contents}
+.cf-cols{display:flex;flex-direction:column;gap:36px}.cf-col{display:contents}
+.cf-esp{order:1}.cf-fil{order:2}.cf-ccf{order:3}.cf-scf{order:4}.cf-fri{order:5}.cf-ext{order:6}
+.cf-cols{display:flex;flex-direction:column;gap:36px}
+.cf-sec-cab{flex-wrap:wrap;gap:4px 12px}.cf-cod{order:2;width:100%;min-width:0}.cf-sec-cab h3{order:1;flex:1 1 60%;font-size:24px}.cf-tam{order:3;margin:0;margin-left:auto}
+.cf-sec-cab{position:relative;border-bottom:0;padding-bottom:6px}.cf-sec-cab::after{content:'';position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid var(--line-on-dark)}
+.cf-tam{position:absolute;right:44px;bottom:6px;grid-template-columns:repeat(2,56px)}
+.cf-precios{grid-auto-columns:56px}.cf-precios.dos{grid-auto-columns:62px}.cf-fila{grid-template-columns:1fr auto 36px;font-size:16px}.cf-nom{font-size:17px}.cf-precios{font-size:16px;letter-spacing:.05em}
+.cf-acomp{padding:48px 0 40px}.cf-acomp-top{display:block;margin-bottom:24px}.cf-acomp h2{font-size:32px}
+.cf-acomp-grid{display:flex;flex-direction:column;align-items:stretch;gap:32px}.cf-hero .trama{display:none}.cf-acol{display:contents}
+.cf-snk{order:1}.cf-pan{order:2}.cf-foto2{order:3}.cf-pos{order:4}.cf-foto2{aspect-ratio:350/300}
+.cf-acomp .cf-sec-cab{padding-bottom:6px}.cf-acomp .cf-sec-cab::after{border-color:var(--line)}
+.cf-pedido-in{min-height:84px;gap:16px}.cf-ped-txt{order:2;flex:none}.cf-ped-total{order:1;font-size:26px;display:grid}.cf-pedido .btn{order:3;flex:1;min-width:0}
+.cf-pedido-in{display:flex}.cf-ped-txt small{display:none}
+.cf-nota{padding:0 20px 12px;text-align:left}
+}
+.cf-hero .grad-texto{display:block}

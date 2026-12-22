@@ -26,7 +26,7 @@ export function Encabezado({ reserva = false }: { reserva?: boolean }) {
       <div className="contenedor enc-fila">
         <Logo />
         <nav className="enc-nav" aria-label="Principal">
-          {!reserva && <><a href="/#salas">Salas</a><a href="https://nave.company" target="_blank" rel="noreferrer">Café</a><a href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a></>}
+          {!reserva && <><a href="/#salas">Salas</a><NavLink to="/cafe">Café</NavLink><a href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a></>}
           {reserva && <a href={wa} target="_blank" rel="noreferrer">¿Dudas?</a>}
           <BotonTema />
           <a className="btn-borde" href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
@@ -40,7 +40,7 @@ export function Encabezado({ reserva = false }: { reserva?: boolean }) {
             <button className="icono" aria-label="Cerrar menú" onClick={() => setAbierto(false)}><X size={24} /></button></span></div>
           <nav className="menu-links">
             <a href="/#salas" onClick={() => setAbierto(false)}>Salas</a>
-            <a href="https://nave.company" target="_blank" rel="noreferrer">Café</a>
+            <Link to="/cafe" onClick={() => setAbierto(false)}>Café</Link>
             <a href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a>
             <button className="menu-tema" onClick={alternar}>{tema === 'claro' ? <Moon size={22} /> : <Sun size={22} />}{tema === 'claro' ? 'Modo oscuro' : 'Modo claro'}</button>
           </nav>

@@ -8,6 +8,7 @@ import Salas from './pages/Salas'
 import SalaDetalle from './pages/SalaDetalle'
 import Confirmar from './pages/Confirmar'
 import Listo from './pages/Listo'
+import Cafe from './pages/Cafe'
 import { PanelLayout, Calendario, Bloqueos } from './admin/Panel'
 import { Reservas, SalasAdmin, Equipo, HostHoy, Mas } from './admin/Paginas'
 
@@ -20,6 +21,7 @@ export default function App() {
     <AppProvider><BrowserRouter><Arriba />
       <Routes>
         <Route path="/" element={<Publica><Inicio /></Publica>} />
+        <Route path="/cafe" element={<Publica><Cafe /></Publica>} />
         <Route path="/salas" element={<Publica><Salas /></Publica>} />
         <Route path="/sala/:id" element={<Publica><SalaDetalle /></Publica>} />
         <Route path="/confirmar" element={<Publica><Confirmar /></Publica>} />
