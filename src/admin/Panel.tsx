@@ -122,7 +122,7 @@ function Semana({ dia, reservas, bloqueos, onDia }: { dia: Date; items: typeof i
     return out
   }
   return (<div className="cal sem-wrap"><div className="sem-grid" role="table" aria-label="Calendario de la semana">
-    <div className="sem-cab" role="row"><span />{dias.map(d => <button key={d.toISOString()} className={`mono ${esHoy(d) ? '' : 'ambar'}`} onClick={() => onDia(d)}>{format(d, 'EEE d', { locale: es }).replace('.', '').toUpperCase()}</button>)}</div>
+    <div className="sem-cab" role="row"><span />{dias.map(d => <button key={d.toISOString()} className={`mono ${esHoy(d) ? 'hoy' : 'ambar'}`} onClick={() => onDia(d)}>{esHoy(d) ? `HOY ${d.getDate()}` : format(d, 'EEE d', { locale: es }).replace('.', '').toUpperCase()}</button>)}</div>
     {SALAS.map(s => <div className="sem-fila" role="row" key={s.id}><span className="mono sala-t cal-sala">{s.nombre.split(' ')[0].toUpperCase()}</span>
       {celdas(s.id).map(c => <button key={c.d0} className={`sem-celda ${c.bloq ? 'bloq' : ''}`} style={{ gridColumn: `${c.d0 + 2} / span ${c.span}` }} onClick={() => onDia(dias[c.d0])}>
         {c.bloq ? <><b>{c.bloq.titulo}</b><span>{c.bloq.sub}</span></> : <span className={c.n ? '' : 'muted'}>{c.n ? `${c.n} ${c.n === 1 ? 'reserva' : 'reservas'}` : 'Libre'}</span>}</button>)}</div>)}
