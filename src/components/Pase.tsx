@@ -5,6 +5,7 @@ import { hora, ampm, corto, fromIso, durCorta } from '../lib/fechas'
 import type { Reserva } from '../lib/demo'
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logoPaths'
 import { SALAS } from '../data/salas'
+import { money } from '../lib/precios'
 
 /** Pase con estética de boleto de aviación: Code 128 con la referencia (Figma 1226:5385). */
 export function Pase({ r, nombre, referencia, total }: { r: Reserva; nombre: string; referencia: string; total: number }) {
@@ -23,7 +24,7 @@ export function Pase({ r, nombre, referencia, total }: { r: Reserva; nombre: str
         </div>
         <dl className="pase-datos">
           <div><dt>A nombre de</dt><dd>{nombre}</dd></div><div><dt>Día</dt><dd>{f}</dd></div><div><dt>Personas</dt><dd>{r.personas}</dd></div>
-          <div><dt>Sala</dt><dd>{sala.nombre}</dd></div><div><dt>Dónde</dt><dd>Planta baja</dd></div><div><dt>Total, en el local</dt><dd>${total}</dd></div>
+          <div><dt>Sala</dt><dd>{sala.nombre}</dd></div><div><dt>Dónde</dt><dd>Planta baja</dd></div><div><dt>Total, en el local</dt><dd>{money(total)}</dd></div>
         </dl>
       </div>
       <div className="pase-talon">

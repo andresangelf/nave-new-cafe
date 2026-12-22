@@ -6,9 +6,10 @@ import { DemoBanner } from './components/DemoBanner'
 import Inicio from './pages/Inicio'
 import Salas from './pages/Salas'
 import SalaDetalle from './pages/SalaDetalle'
-import Confirmar from './pages/Confirmar'
 import Listo from './pages/Listo'
 import Cafe from './pages/Cafe'
+import EnlaceChat from './pages/EnlaceChat'
+import MiReserva from './pages/MiReserva'
 import { PanelLayout, Calendario, Bloqueos } from './admin/Panel'
 import { Reservas, SalasAdmin, Equipo, HostHoy, Mas } from './admin/Paginas'
 
@@ -24,7 +25,8 @@ export default function App() {
         <Route path="/cafe" element={<Publica><Cafe /></Publica>} />
         <Route path="/salas" element={<Publica><Salas /></Publica>} />
         <Route path="/sala/:id" element={<Publica><SalaDetalle /></Publica>} />
-        <Route path="/confirmar" element={<Publica><Confirmar /></Publica>} />
+        <Route path="/confirmar" element={<Publica><EnlaceChat /></Publica>} />
+        <Route path="/reserva/:ref" element={<Publica><MiReserva /></Publica>} />
         <Route path="/listo" element={<Publica><Listo /></Publica>} />
         <Route path="/admin" element={<PanelLayout rol="Admin" />}><Route index element={<Calendario />} /><Route path="reservas" element={<Reservas />} /><Route path="bloqueos" element={<Bloqueos />} /><Route path="salas" element={<SalasAdmin />} /><Route path="equipo" element={<Equipo />} /><Route path="mas" element={<Mas />} /></Route>
         <Route path="/host" element={<PanelLayout rol="Host" />}><Route index element={<HostHoy />} /><Route path="calendario" element={<Calendario />} /><Route path="bloqueos" element={<Bloqueos />} /></Route>

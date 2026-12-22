@@ -1,9 +1,12 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import { NEGOCIO } from '../data/salas'
 import { useTema } from '../hooks/useTema'
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logoPaths'
+import { useApp } from '../lib/store'
+import { fromIso, hora, largo } from '../lib/fechas'
+import { SALAS } from '../data/salas'
 
 export const Logo = ({ extra }: { extra?: string }) => (
   <Link to="/" className="logo" aria-label="NAVE Café, inicio">
@@ -17,9 +20,19 @@ export const BotonTema = () => {
   return <button className="icono" onClick={alternar} aria-label={tema === 'claro' ? 'Activar modo oscuro' : 'Activar modo claro'}>{tema === 'claro' ? <Moon size={22} /> : <Sun size={22} />}</button>
 }
 const wa = `https://wa.me/${NEGOCIO.telefono.replace(/\D/g, '')}`
+/** Del sitio al chat (Figma 1243:8509): el mensaje cambia según lo que la persona ya eligió. */
+function useWa() {
+  const { pathname } = useLocation(), { sala: id, busqueda: b } = useApp()
+  const sala = SALAS.find(s => s.id === id)
+  const eligio = !!sala && b.fecha && /^\/(sala|confirmar)/.test(pathname)
+  const texto = eligio
+    ? `Hola, estoy viendo ${sala!.nombre} para el ${largo(fromIso(b.fecha)).toLowerCase()}, de ${hora(b.desde)} a ${hora(b.desde + b.horas * 60)}, para ${b.personas} ${b.personas === 1 ? 'persona' : 'personas'}. Tengo una duda:`
+    : 'Hola, quiero reservar una sala en NAVE Café.'
+  return `${wa}?text=${encodeURIComponent(texto)}`
+}
 
 export function Encabezado({ reserva = false }: { reserva?: boolean }) {
-  const [abierto, setAbierto] = useState(false)
+  const [abierto, setAbierto] = useState(false), wa = useWa()
   const { tema, alternar } = useTema()
   return (
     <header className="enc">

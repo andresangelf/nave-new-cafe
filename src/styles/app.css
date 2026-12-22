@@ -239,3 +239,11 @@ svg.lucide{stroke-width:1.75}
 .filtros select{appearance:none;-webkit-appearance:none;padding-right:44px;background-repeat:no-repeat;background-position:right 16px center;background-size:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 :root[data-tema='claro'] .filtros select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23012436' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 :root[data-tema='oscuro'] .filtros select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff5ee' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+
+/* Mi reserva: Figma 1242:6869 a 1242:7643 */
+.listo-vacio{padding:96px 0;display:grid;gap:20px;justify-items:start}.mi-cancelada .acciones{margin-top:32px}
+.cambiar-modal{width:min(810px,calc(100vw - 40px));max-width:none;padding:32px;max-height:92vh;overflow:auto}
+.selector.incrustado{position:static;width:auto;border:0;box-shadow:none;padding:12px 0 0;background:none}
+.cm-resumen{display:grid;gap:8px;margin:16px 0}.cm-resumen div{display:grid;grid-template-columns:108px 1fr}.cm-resumen dt{color:var(--ink)}.cm-resumen dd{margin:0}
+.cm-acc{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cm-acc .btn{height:56px}
+@media(max-width:760px){.cambiar-modal{padding:20px 18px 24px;align-self:flex-end;width:100%;border-radius:16px 16px 0 0}.centro-modal:has(.cambiar-modal){align-items:flex-end;padding:0}.cm-acc{grid-template-columns:1fr}.selector.incrustado .sel-horas{padding-top:8px}}

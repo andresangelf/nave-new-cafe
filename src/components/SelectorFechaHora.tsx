@@ -8,15 +8,16 @@ import type { Sala } from '../data/salas'
 
 type V = { fecha: string; desde: number; horas: number }
 /** Calendario + horas libres + duración (Figma «Al elegir día y hora»). Horas libres sin caja, elegida resaltada, ocupadas tachadas. */
-export function SelectorFechaHora({ sala, valor, onChange, bloqueos, extra, onCerrar }: { sala: Sala; valor: V; onChange: (v: V) => void; bloqueos: Bloqueo[]; extra: Reserva[]; onCerrar: () => void }) {
+export function SelectorFechaHora({ sala, valor, onChange, bloqueos, extra, onCerrar = () => {}, incrustado = false }: { incrustado?: boolean; sala: Sala; valor: V; onChange: (v: V) => void; bloqueos: Bloqueo[]; extra: Reserva[]; onCerrar?: () => void }) {
   const [mes, setMes] = useState(startOfMonth(fromIso(valor.fecha)))
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (incrustado) return
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onCerrar()
     const c = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) onCerrar() }
     addEventListener('keydown', k); setTimeout(() => addEventListener('mousedown', c))
     return () => { removeEventListener('keydown', k); removeEventListener('mousedown', c) }
-  }, [onCerrar])
+  }, [onCerrar, incrustado])
 
   const dias = eachDayOfInterval({ start: mes, end: endOfMonth(mes) })
   const offset = (getDay(mes) + 6) % 7
@@ -27,9 +28,9 @@ export function SelectorFechaHora({ sala, valor, onChange, bloqueos, extra, onCe
 
   return (
     <>
-    <div className="sel-fondo show-m" aria-hidden />
-    <div className="selector" role="dialog" aria-label="Elegir día y hora" ref={ref}>
-      <div className="sel-cab show-m"><b>Día y hora</b><button className="icono" onClick={onCerrar} aria-label="Cerrar"><X size={22} /></button></div>
+    {!incrustado && <div className="sel-fondo show-m" aria-hidden />}
+    <div className={`selector ${incrustado ? 'incrustado' : ''}`} role={incrustado ? 'group' : 'dialog'} aria-label="Elegir día y hora" ref={ref}>
+      {!incrustado && <div className="sel-cab show-m"><b>Día y hora</b><button className="icono" onClick={onCerrar} aria-label="Cerrar"><X size={22} /></button></div>}
       <div className="sel-cal">
         <div className="sel-mes"><button className="icono" onClick={() => setMes(addMonths(mes, -1))} aria-label="Mes anterior"><ChevronLeft size={18} /></button>
           <b>{format(mes, 'LLLL yyyy', { locale: es }).replace(/^./, c => c.toUpperCase())}</b>
@@ -54,7 +55,7 @@ export function SelectorFechaHora({ sala, valor, onChange, bloqueos, extra, onCe
               return <button key={m} disabled={oc} aria-pressed={valor.desde === m} className={`hora mono ${valor.desde === m ? 'elegida' : ''} ${oc ? 'ocupada' : ''}`} onClick={() => { onChange({ ...valor, desde: m }) }}>{hora(m, false)}</button>
             })}</div></div>
         ))}
-        <button className="btn sel-listo" style={{ marginTop: 16 }} onClick={onCerrar}><span className="hide-m">Listo</span><span className="show-m">Listo, {hora(valor.desde)} a {hora(valor.desde + valor.horas * 60)}</span></button>
+        {!incrustado && <button className="btn sel-listo" style={{ marginTop: 16 }} onClick={onCerrar}><span className="hide-m">Listo</span><span className="show-m">Listo, {hora(valor.desde)} a {hora(valor.desde + valor.horas * 60)}</span></button>}
       </div>
     </div>
     </>

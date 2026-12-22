@@ -3,7 +3,7 @@ import { SALAS, type Sala } from '../data/salas'
 import { APERTURA, cerrado, cierre, esHoy, fromIso, iso, minutosAhora } from './fechas'
 
 export type Bloqueo = { id: string; salas: string[]; fecha: string; hasta: string; desde?: number; hastaMin?: number; motivo: string; nota?: string; por: string }
-export type Reserva = { id: string; sala: string; fecha: string; desde: number; horas: number; nombre: string; personas: number; estado: 'pendiente' | 'en sala' | 'pagada' | 'terminó' }
+export type Reserva = { id: string; sala: string; fecha: string; desde: number; horas: number; nombre: string; personas: number; estado: 'pendiente' | 'en sala' | 'pagada' | 'terminó'; esi?: boolean; origen?: string }
 
 function rng(seed: string) {
   let h = 1779033703 ^ seed.length
