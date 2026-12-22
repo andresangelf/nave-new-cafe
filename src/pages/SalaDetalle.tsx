@@ -38,7 +38,7 @@ export default function SalaDetalle() {
       <Encabezado />
       <main className="contenedor sala">
         <Link to="/salas" className="volver"><ArrowLeft size={18} /> Salas libres</Link>
-        <div className="sala-top"><div><p className="eyebrow muted">CTL {SALAS.indexOf(sala) + 1}</p><h1 className="titulo-64">{sala.nombre}</h1></div><p className="suave grande"><span className="hide-m">Hasta {sala.personas} personas · Planta baja</span><span className="show-m">Hasta {sala.personas} personas · ${sala.precioHora} / hora</span></p></div>
+        <div className="sala-top"><div><p className="eyebrow muted">{sala.codigo}</p><h1 className="titulo-64">{sala.nombre}</h1></div><p className="suave grande"><span className="hide-m">Hasta {sala.personas} personas · Planta baja</span><span className="show-m">Hasta {sala.personas} personas · ${sala.precioHora} / hora</span></p></div>
         <div className="sala-grid">
           <div className="galeria" onScroll={e => { const el = e.currentTarget; setPag(Math.round(el.scrollLeft / el.clientWidth) + 1) }}>{cargando ? <Sk className="foto" style={{ aspectRatio: '10/7' }} /> : sala.fotos.map((f, i) => (
             <button key={f} className={i === 0 ? 'g-principal' : ''} onClick={() => setFoto(f)} aria-label={`Ampliar foto ${i + 1} de ${sala.nombre}`}><img src={f} alt={`${sala.nombre}, foto ${i + 1}`} loading={i ? 'lazy' : 'eager'} /></button>))}{sala.fotos.length > 1 && <span className="contador show-m" aria-hidden>{pag} de {sala.fotos.length}</span>}</div>

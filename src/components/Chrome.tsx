@@ -3,11 +3,11 @@ import { Link, NavLink } from 'react-router-dom'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { NEGOCIO } from '../data/salas'
 import { useTema } from '../hooks/useTema'
+import { LOGO_PATHS, LOGO_VIEWBOX } from './logoPaths'
 
 export const Logo = ({ extra }: { extra?: string }) => (
   <Link to="/" className="logo" aria-label="NAVE Café, inicio">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden><circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M7 16 L13 6 L19 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
-    <span className="logo-nave">NAVE</span><span className="logo-cafe">Café</span>
+    <svg width="167" height="22" viewBox={LOGO_VIEWBOX} role="img" aria-hidden dangerouslySetInnerHTML={{ __html: LOGO_PATHS }} />
     {extra && <span className="logo-extra eyebrow">{extra}</span>}
   </Link>
 )

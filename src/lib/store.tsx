@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import { SALAS } from '../data/salas'
 import { propuestaInicial } from './fechas'
 import type { Bloqueo, Reserva } from './demo'
 
@@ -10,6 +11,7 @@ type Ctx = {
   datos: Datos; setDatos: (d: Datos) => void
   reservas: Reserva[]; agregarReserva: (r: Reserva) => void
   ultima: { ref: string; reserva: Reserva; datos: Datos } | null; setUltima: (u: Ctx['ultima']) => void
+  estados: Record<string, string>; marcar: (id: string, e: string) => void
   bloqueos: Bloqueo[]; agregarBloqueo: (b: Bloqueo) => void; quitarBloqueo: (id: string) => void
 }
 const C = createContext<Ctx>(null as never)
@@ -22,16 +24,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [sala, setSala] = useState<string | null>(null)
   const [datos, setDatos] = useState<Datos>({ nombre: '', whatsapp: '', correo: '', montaje: 'Reunión', barra: false, factura: false })
   const [reservas, setReservas] = useState<Reserva[]>([])
+  const [estados, setEstados] = useState<Record<string, string>>({})
   const [ultima, setUltima] = useState<Ctx['ultima']>(null)
   const [bloqueos, setBloqueos] = useState<Bloqueo[]>([
     { id: 'b1', salas: ['atlantis'], fecha: hoyIso(), hasta: hoyIso(), desde: 13 * 60 + 30, hastaMin: 15 * 60 + 30, motivo: 'Mantenimiento', por: 'Admin' },
+    { id: 'b3', salas: SALAS.map(x => x.id), fecha: '2026-12-24', hasta: '2026-12-25', motivo: 'Feriado', por: 'Admin' },
+    { id: 'b4', salas: SALAS.map(x => x.id), fecha: '2026-12-31', hasta: '2027-01-01', motivo: 'Feriado', por: 'Admin' },
     { id: 'b2', salas: ['hangar'], fecha: hoyIso(), hasta: hoyIso(), motivo: 'Evento privado', por: 'Admin' },
   ])
   const v = useMemo<Ctx>(() => ({
     busqueda, setBusqueda, sala, setSala, datos, setDatos, reservas, ultima, setUltima, bloqueos,
+    estados, marcar: (id, e) => setEstados(x => ({ ...x, [id]: e })),
     agregarReserva: r => setReservas(x => [...x, r]),
     agregarBloqueo: b => setBloqueos(x => [b, ...x]),
     quitarBloqueo: id => setBloqueos(x => x.filter(b => b.id !== id)),
-  }), [busqueda, sala, datos, reservas, ultima, bloqueos])
+  }), [busqueda, sala, datos, reservas, ultima, bloqueos, estados])
   return <C.Provider value={v}>{children}</C.Provider>
 }

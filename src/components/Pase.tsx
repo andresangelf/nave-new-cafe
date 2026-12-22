@@ -3,6 +3,7 @@ import JsBarcode from 'jsbarcode'
 import { Plane } from 'lucide-react'
 import { hora, ampm, corto, fromIso, durCorta } from '../lib/fechas'
 import type { Reserva } from '../lib/demo'
+import { LOGO_PATHS, LOGO_VIEWBOX } from './logoPaths'
 import { SALAS } from '../data/salas'
 
 /** Pase con estética de boleto de aviación: Code 128 con la referencia (Figma 1226:5385). */
@@ -14,7 +15,7 @@ export function Pase({ r, nombre, referencia, total }: { r: Reserva; nombre: str
   return (
     <div className="pase" aria-label={`Pase de reserva ${referencia}`}>
       <div className="pase-cuerpo">
-        <div className="pase-top"><span><span className="logo-nave">NAVE</span> <span className="logo-cafe">Café</span></span><span className="eyebrow">Pase de reserva</span></div>
+        <div className="pase-top"><svg className="pase-logo" width="125" height="16" viewBox={LOGO_VIEWBOX} aria-label="NAVE Café" dangerouslySetInnerHTML={{ __html: LOGO_PATHS }} /><span className="eyebrow">Pase de reserva</span></div>
         <div className="pase-horas">
           <div><small>Desde</small><b className="mono">{hora(r.desde, false)}</b><small>{ampm(r.desde)}</small></div>
           <div className="pase-avion"><Plane size={18} /><small>{durCorta(r.horas)}</small></div>
@@ -26,7 +27,7 @@ export function Pase({ r, nombre, referencia, total }: { r: Reserva; nombre: str
         </dl>
       </div>
       <div className="pase-talon">
-        <small>CTL {SALAS.indexOf(sala) + 1}</small><b className="mono">{sala.nombre.toUpperCase()}</b><span>{f}</span><span>{hora(r.desde)} a {hora(r.desde + r.horas * 60)}</span>
+        <small>{sala.codigo}</small><b className="mono">{sala.nombre.toUpperCase()}</b><span>{f}</span><span>{hora(r.desde)} a {hora(r.desde + r.horas * 60)}</span>
         <svg ref={bc} aria-hidden /><small className="mono">{referencia}</small>
       </div>
     </div>

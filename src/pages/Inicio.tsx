@@ -59,7 +59,7 @@ export default function Inicio() {
                             {libres.map(({ sala, desde }) => (
                 <div className="fila-tablero" key={sala.id + desde}>
                   <div className="fila-id"><span className="mono hora-t">{hora(desde, false)}<small>{ampm(desde)}</small></span>
-                  <span className="mono sala-t">{sala.nombre.toUpperCase()}</span></div>
+                  <span className="mono sala-t">{sala.nombre.split(' ')[0].toUpperCase()}</span></div>
                   <span className="hide-m">{sala.personas} personas</span><span className="hide-m">${sala.precioHora} / hora</span><span className="show-m detalle">{sala.personas} personas · ${sala.precioHora} / hora</span>
                   <button className="btn chico" onClick={() => elegir(sala.id, desde)}>Reservar</button>
                 </div>))}

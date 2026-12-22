@@ -57,7 +57,7 @@ export default function Confirmar() {
           <aside className="resumen">
             <p className="resumen-timer"><Timer size={16} /> {seg > 0 ? <>Apartada para vos por {Math.floor(seg / 60)}:{String(seg % 60).padStart(2, '0')}</> : 'Se acabó el tiempo. Volvé a elegir la hora.'}</p>
             <img src={sala.fotos[0]} alt={`Sala ${sala.nombre}`} />
-            <p className="eyebrow ambar">CTL {SALAS.indexOf(sala) + 1}</p><h2 className="mono sala-t grande">{sala.nombre.toUpperCase()}</h2>
+            <p className="eyebrow ambar">{sala.codigo}</p><h2 className="mono sala-t grande">{sala.nombre.toUpperCase()}</h2>
             <p className="mono ambar hora-res">{hora(b.desde, false)}<small> {b.desde < 720 ? 'a. m.' : 'p. m.'}</small> <small>a</small> {hora(b.desde + b.horas * 60, false)}<small> {b.desde + b.horas * 60 < 720 ? 'a. m.' : 'p. m.'}</small></p>
             <dl className="res-datos"><div><dt>Día</dt><dd>{largo(fromIso(b.fecha))}</dd></div><div><dt>Duración</dt><dd>{dur(b.horas).split(' · ')[0]}</dd></div><div><dt>Personas</dt><dd>{personas}</dd></div><div className="res-total"><dt>Total</dt><dd>${total}</dd></div></dl>
             <button className="btn grande-btn" disabled={seg === 0 || enviando} onClick={enviar}>{enviando ? 'Confirmando…' : 'Confirmar reserva'}</button>
