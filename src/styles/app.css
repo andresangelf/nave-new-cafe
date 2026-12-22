@@ -247,3 +247,12 @@ svg.lucide{stroke-width:1.75}
 .cm-resumen{display:grid;gap:8px;margin:16px 0}.cm-resumen div{display:grid;grid-template-columns:108px 1fr}.cm-resumen dt{color:var(--ink)}.cm-resumen dd{margin:0}
 .cm-acc{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cm-acc .btn{height:56px}
 @media(max-width:760px){.cambiar-modal{padding:20px 18px 24px;align-self:flex-end;width:100%;border-radius:16px 16px 0 0}.centro-modal:has(.cambiar-modal){align-items:flex-end;padding:0}.cm-acc{grid-template-columns:1fr}.selector.incrustado .sel-horas{padding-top:8px}}
+
+/* Casillas y opciones del paso 3 como en Figma: cuadro con visto oscuro, círculo con punto */
+.check input,.radio input{appearance:none;-webkit-appearance:none;margin:0;flex:none;display:grid;place-items:center;border:1.5px solid var(--ink);background:none;cursor:pointer}
+.check input{width:24px;height:24px;border-radius:4px}.radio input{width:22px;height:22px;border-radius:50%}
+.check input:checked{background:var(--ink)}.check input:checked::after{content:'';width:12px;height:7px;border-left:2px solid var(--surface);border-bottom:2px solid var(--surface);rotate:-45deg;translate:0 -1px}
+.radio input:checked{background:var(--ink)}.radio input:checked::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--surface)}
+.check input:focus-visible,.radio input:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.conf-chat{margin:-8px 0 28px}
+:root[data-tema='claro'] .resumen{background:#00131d}
