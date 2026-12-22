@@ -9,6 +9,7 @@
     <script>
       // Evita el parpadeo: aplica el tema antes de pintar.
       try {
+        var q = new URLSearchParams(location.search).get('tema'); if (q === 'oscuro' || q === 'claro') localStorage.setItem('nave-tema', q);
         var t = localStorage.getItem('nave-tema');
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
         document.documentElement.dataset.tema = t;

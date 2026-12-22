@@ -1,4 +1,8 @@
 @import './tokens.css';
+/* Fuentes licenciadas de NAVE. Los archivos NO están en el repo (público): se sirven desde /fonts en el sitio. Si faltan, cae a Inter Tight / JetBrains Mono. */
+@font-face{font-family:'Standerd';src:url('/fonts/StanderdVF.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Lenia Mono';src:url('/fonts/LeniaMono-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Lenia Mono';src:url('/fonts/LeniaMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-texto);font-weight:500;font-size:17px;line-height:1.4;transition:background .25s,color .25s}

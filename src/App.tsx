@@ -1,27 +1,31 @@
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { AppProvider } from './lib/store'
 import { DemoBanner } from './components/DemoBanner'
-import { DotGrid } from './components/DotGrid'
-import { SkResultados, SkTablero } from './components/Skeleton'
-import { useTema } from './hooks/useTema'
-import { SALAS } from './data/salas'
+import Inicio from './pages/Inicio'
+import Salas from './pages/Salas'
+import SalaDetalle from './pages/SalaDetalle'
+import Confirmar from './pages/Confirmar'
+import Listo from './pages/Listo'
+import { PanelLayout, Calendario, Bloqueos, Reservas, SalasAdmin, Equipo, HostHoy } from './admin/Panel'
 
-// Pantalla provisional: valida tokens, tema, trama y skeletons. Las pantallas reales se programan tras el visto bueno del diseño.
+const Arriba = () => { const { pathname } = useLocation(); useEffect(() => scrollTo(0, 0), [pathname]); return null }
+const Publica = ({ children }: { children: React.ReactNode }) => <><DemoBanner />{children}</>
+void lazy; void Suspense
+
 export default function App() {
-  const { tema, alternar } = useTema()
   return (
-    <div className="fondo">
-      <DemoBanner />
-      <section style={{ position: 'relative', padding: '96px 0' }}>
-        <DotGrid />
-        <div className="contenedor" style={{ position: 'relative', zIndex: 1 }}>
-          <p className="eyebrow">Base técnica · {SALAS.length} salas</p>
-          <h1 className="titulo-88">Reservá tu sala<br /><span className="grad-texto">desde $15 la hora</span></h1>
-          <button className="btn" onClick={alternar} style={{ marginTop: 32 }}>Tema: {tema}</button>
-        </div>
-      </section>
-      <div className="contenedor" style={{ display: 'grid', gap: 48, paddingBottom: 96 }}>
-        <SkTablero />
-        <SkResultados />
-      </div>
-    </div>
+    <AppProvider><BrowserRouter><Arriba />
+      <Routes>
+        <Route path="/" element={<Publica><Inicio /></Publica>} />
+        <Route path="/salas" element={<Publica><Salas /></Publica>} />
+        <Route path="/sala/:id" element={<Publica><SalaDetalle /></Publica>} />
+        <Route path="/confirmar" element={<Publica><Confirmar /></Publica>} />
+        <Route path="/listo" element={<Publica><Listo /></Publica>} />
+        <Route path="/admin" element={<PanelLayout rol="Admin" />}><Route index element={<Calendario />} /><Route path="reservas" element={<Reservas />} /><Route path="bloqueos" element={<Bloqueos />} /><Route path="salas" element={<SalasAdmin />} /><Route path="equipo" element={<Equipo />} /></Route>
+        <Route path="/host" element={<PanelLayout rol="Host" />}><Route index element={<HostHoy />} /><Route path="calendario" element={<Calendario />} /><Route path="bloqueos" element={<Bloqueos />} /></Route>
+        <Route path="*" element={<Publica><Inicio /></Publica>} />
+      </Routes></BrowserRouter></AppProvider>
   )
 }

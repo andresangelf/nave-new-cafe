@@ -13,7 +13,8 @@ export function DotGrid({ paso = 24, radio = 1.6, className }: Props) {
 
   useEffect(() => {
     const canvas = ref.current!
-    const host = canvas.parentElement!
+    const host = (canvas.closest('[data-trama]') as HTMLElement) ?? canvas.parentElement!
+    const caja = canvas.parentElement!
     const ctx = canvas.getContext('2d')!
     const R = 120, MAX = 1.8
     const anim = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -41,7 +42,7 @@ export function DotGrid({ paso = 24, radio = 1.6, className }: Props) {
     }
     const medir = () => {
       dpr = Math.min(devicePixelRatio || 1, 2)
-      w = host.clientWidth; h = host.clientHeight
+      w = caja.clientWidth; h = caja.clientHeight
       canvas.width = w * dpr; canvas.height = h * dpr
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px'
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -57,13 +58,13 @@ export function DotGrid({ paso = 24, radio = 1.6, className }: Props) {
     }
     const arrancar = () => { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(paso_anim) } }
     const mover = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect(); cx = e.clientX - r.left; cy = e.clientY - r.top
+      const r = canvas.getBoundingClientRect(); cx = e.clientX - r.left; cy = e.clientY - r.top
       objetivo = 1; arrancar(); if (fuerza === objetivo) pintar()
     }
     const salir = () => { objetivo = 0; arrancar() }
 
     medir()
-    const ro = new ResizeObserver(medir); ro.observe(host)
+    const ro = new ResizeObserver(medir); ro.observe(caja)
     const mo = new MutationObserver(pintar); mo.observe(document.documentElement, { attributes: true })
     if (anim) { host.addEventListener('pointermove', mover); host.addEventListener('pointerleave', salir) }
     return () => {

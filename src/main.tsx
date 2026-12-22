@@ -4,5 +4,6 @@ import '@fontsource-variable/inter-tight'
 import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource/jetbrains-mono/700.css'
 import './styles/base.css'
+import './styles/app.css'
 import App from './App'
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)
