@@ -1,0 +1,42 @@
+/* Tokens tomados de Figma (colección «Nave WF», modos Nave y Nave Oscuro). */
+:root, :root[data-tema='claro'] {
+  --ink: #012436;
+  --ink-muted: #4d6670;
+  --surface: #fffaf6;
+  --surface-alt: #012436;      /* tablero y pase */
+  --line: #e8ddd3;
+  --accent: #e55c41;           /* Ignición: avanzar la reserva */
+  --on-accent: #012436;
+  --amber: #efa441;
+  --signal: #0067de;
+  --on-dark: #fff5ee;
+  --on-dark-muted: #a7bcc2;
+  --line-on-dark: #fff5ee33;
+  --dots: #0067de;
+  /* Degradado ligero estilo LIFTOFF, solo en claro */
+  --fondo: linear-gradient(180deg, #fffaf6 0%, #fff5ee 40%, #dde6ea 100%);
+  --texto-grad: linear-gradient(90deg, #0067de, #01293f);
+  --skeleton: #efe6dd;
+  --skeleton-hi: #f9f2eb;
+}
+:root[data-tema='oscuro'] {
+  --ink: #fff5ee;
+  --ink-muted: #a7bcc2;
+  --surface: #00131d;
+  --surface-alt: #012436;
+  --line: #1f4256;
+  --dots: #0067de;
+  --fondo: #00131d;            /* sólido, sin degradado */
+  --texto-grad: linear-gradient(90deg, #e55c41, #fff5ee);
+  --skeleton: #0b2a3b;
+  --skeleton-hi: #12384d;
+}
+
+:root {
+  --radius-sm: 8px; --radius-pill: 999px; --corte: 5px; /* cortes de esquina mínimos: 4 a 6 px */
+  --s4: 4px; --s8: 8px; --s12: 12px; --s16: 16px; --s24: 24px; --s32: 32px; --s48: 48px; --s64: 64px; --s96: 96px;
+  --margen: 72px; --col-gap: 24px;
+  --font-texto: 'Standerd', 'Inter Tight Variable', system-ui, sans-serif;  /* Standerd es licenciada: poner el archivo en /public/fonts */
+  --font-mono: 'Lenia Mono', 'JetBrains Mono', ui-monospace, monospace;
+}
+@media (max-width: 760px) { :root { --margen: 20px; --col-gap: 16px; } }

@@ -1,0 +1,9 @@
+/* «Barebone loading stage»: bloques con la forma exacta del contenido que viene. */
+.sk{background:var(--skeleton);border-radius:var(--radius-sm);position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,var(--skeleton-hi),transparent);animation:sk-barrido 1.6s ease-in-out infinite}
+.sk.pill{border-radius:var(--radius-pill)}
+.sk.linea{height:14px}.sk.titulo{height:44px}.sk.foto{aspect-ratio:5/4}
+.sk-tablero{background:var(--surface-alt);border-radius:var(--corte);padding:24px}
+.sk-tablero .sk{background:#0d3a52}.sk-tablero .sk::after{background:linear-gradient(90deg,transparent,#14506f,transparent)}
+@keyframes sk-barrido{to{transform:translateX(100%)}}
