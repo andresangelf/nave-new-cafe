@@ -18,7 +18,7 @@ export default function SalaDetalle() {
   const { id } = useParams(); const nav = useNavigate()
   const sala = SALAS.find(s => s.id === id)
   const { busqueda: b, setBusqueda, bloqueos, reservas, setSala } = useApp()
-  const [abierto, setAbierto] = useState(false), [foto, setFoto] = useState<string | null>(null)
+  const [abierto, setAbierto] = useState(false), [foto, setFoto] = useState<string | null>(null), [pag, setPag] = useState(1)
   const cargando = useCarga(650, id)
   const fecha = b.fecha || iso(hoy())
   const v = { fecha, desde: b.desde, horas: sala?.duraciones.includes(b.horas) ? b.horas : sala?.duraciones[0] ?? 1 }
@@ -38,13 +38,13 @@ export default function SalaDetalle() {
       <Encabezado />
       <main className="contenedor sala">
         <Link to="/salas" className="volver"><ArrowLeft size={18} /> Salas libres</Link>
-        <div className="sala-top"><div><p className="eyebrow muted">CTL {SALAS.indexOf(sala) + 1}</p><h1 className="titulo-64">{sala.nombre}</h1></div><p className="suave grande">Hasta {sala.personas} personas · Planta baja</p></div>
+        <div className="sala-top"><div><p className="eyebrow muted">CTL {SALAS.indexOf(sala) + 1}</p><h1 className="titulo-64">{sala.nombre}</h1></div><p className="suave grande"><span className="hide-m">Hasta {sala.personas} personas · Planta baja</span><span className="show-m">Hasta {sala.personas} personas · ${sala.precioHora} / hora</span></p></div>
         <div className="sala-grid">
-          <div className="galeria">{cargando ? <Sk className="foto" style={{ aspectRatio: '10/7' }} /> : sala.fotos.map((f, i) => (
-            <button key={f} className={i === 0 ? 'g-principal' : ''} onClick={() => setFoto(f)} aria-label={`Ampliar foto ${i + 1} de ${sala.nombre}`}><img src={f} alt={`${sala.nombre}, foto ${i + 1}`} loading={i ? 'lazy' : 'eager'} /></button>))}</div>
+          <div className="galeria" onScroll={e => { const el = e.currentTarget; setPag(Math.round(el.scrollLeft / el.clientWidth) + 1) }}>{cargando ? <Sk className="foto" style={{ aspectRatio: '10/7' }} /> : sala.fotos.map((f, i) => (
+            <button key={f} className={i === 0 ? 'g-principal' : ''} onClick={() => setFoto(f)} aria-label={`Ampliar foto ${i + 1} de ${sala.nombre}`}><img src={f} alt={`${sala.nombre}, foto ${i + 1}`} loading={i ? 'lazy' : 'eager'} /></button>))}{sala.fotos.length > 1 && <span className="contador show-m" aria-hidden>{pag} de {sala.fotos.length}</span>}</div>
           <aside className="caja-reserva">
             {cargando ? <Cargando><Sk h={28} w="40%" /><Sk h={56} style={{ margin: '24px 0' }} /><Sk h={56} /><Sk h={56} style={{ marginTop: 16 }} /></Cargando> : (<>
-              <p className="precio">${sala.precioHora}<small> / hora</small></p>
+              <p className="precio hide-m">${sala.precioHora}<small> / hora</small></p>
               <div className="campo"><span>¿Qué día?</span>
                 <button type="button" className="sel-boton" aria-haspopup="dialog" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>{largo(fromIso(fecha))}<ChevronDown size={18} /></button></div>
               <div className="dos">
@@ -57,13 +57,14 @@ export default function SalaDetalle() {
                 {alt?.otraHora != null && <>Tenés libre a las {hora(alt.otraHora)}{alt.otraSala ? ', o ' : '.'}</>}
                 {alt?.otraSala && <>la misma hora en <button className="enlace" onClick={() => nav(`/sala/${alt.otraSala!.id}`)}>{alt.otraSala.nombre}</button>.</>}
                 {alt?.otraHora != null && <> <button className="enlace" onClick={() => cambiar({ desde: alt.otraHora })}>Usar {hora(alt.otraHora)}</button></>}</div></div>}
-              <div className="total"><span className="suave">{dur(v.horas).split(' · ')[0]} × ${sala.precioHora}</span><b>${total}</b></div>
-              <button className="btn grande-btn" disabled={!libre} onClick={() => { setSala(sala.id); setBusqueda({ ...b, fecha, personas, horas: v.horas }); nav('/confirmar') }}>Reservar por ${total}</button>
-              <p className="suave centro">Sin crear cuenta. Pagás en el local.</p></>)}
+              <div className="total hide-m"><span className="suave">{dur(v.horas).split(' · ')[0]} × ${sala.precioHora}</span><b>${total}</b></div>
+              <button className="btn grande-btn hide-m" disabled={!libre} onClick={() => { setSala(sala.id); setBusqueda({ ...b, fecha, personas, horas: v.horas }); nav('/confirmar') }}>Reservar por ${total}</button>
+              <p className="suave centro hide-m">Sin crear cuenta. Pagás en el local.</p></>)}
           </aside>
         </div>
         <section className="incluye"><h2>Incluye</h2><ul>{INCLUYE.map(([I, t]) => <li key={t}><I size={22} />{t}</li>)}</ul></section>
       </main>
+      <div className="barra-m show-m"><div><b>${total}</b><small>{dur(v.horas).split(' · ')[0]}</small></div><button className="btn" disabled={!libre || cargando} onClick={() => { setSala(sala.id); setBusqueda({ ...b, fecha, personas, horas: v.horas }); nav('/confirmar') }}>Reservar</button></div>
       {foto && <div className="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setFoto(null)}><button className="icono cerrar" aria-label="Cerrar"><X size={28} /></button><img src={foto} alt="" /></div>}
       <Pie />
     </>

@@ -26,10 +26,10 @@ export default function Listo() {
             <h1 className="titulo-64">Listo, {nombre}.<br />{sala.nombre} es tuya.</h1>
             <p className="suave">Esto es una demostración: no se apartó ninguna sala ni se envió ningún mensaje.</p>
             <Pase r={r} nombre={datos.nombre} referencia={ref} total={total} />
-            <p className="suave" style={{ marginTop: 24 }}>Dirección</p><p>{NEGOCIO.direccion}</p>
+            <p className="suave dir-t">Dirección</p><p>{NEGOCIO.direccion}</p>
             <div className="acciones"><a className="btn" href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a><button className="btn sec" onClick={bajar}>Agregar al calendario</button><Link to="/" className="enlace">Cambiar o cancelar</Link></div>
           </div>
-          <img className="listo-foto" src={sala.fotos[0]} alt={`Sala ${sala.nombre}`} />
+          <img className={`listo-foto ${sala.id === 'eagle' ? 'ficha' : ''}`} src={sala.fotos[0]} alt={`Sala ${sala.nombre}`} />
         </div>
       </main>
       <Pie />

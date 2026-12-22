@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import JsBarcode from 'jsbarcode'
 import { Plane } from 'lucide-react'
-import { hora, ampm, largo, fromIso, durCorta } from '../lib/fechas'
+import { hora, ampm, corto, fromIso, durCorta } from '../lib/fechas'
 import type { Reserva } from '../lib/demo'
 import { SALAS } from '../data/salas'
 
@@ -10,11 +10,11 @@ export function Pase({ r, nombre, referencia, total }: { r: Reserva; nombre: str
   const bc = useRef<SVGSVGElement>(null)
   const sala = SALAS.find(s => s.id === r.sala)!
   useEffect(() => { if (bc.current) JsBarcode(bc.current, referencia, { format: 'CODE128', displayValue: false, height: 56, width: 1.6, margin: 0, lineColor: '#012436' }) }, [referencia])
-  const f = largo(fromIso(r.fecha))
+  const f = corto(fromIso(r.fecha))
   return (
     <div className="pase" aria-label={`Pase de reserva ${referencia}`}>
       <div className="pase-cuerpo">
-        <div className="pase-top"><span className="logo-nave">NAVE</span> <span className="logo-cafe">Café</span><span className="eyebrow">Pase de reserva</span></div>
+        <div className="pase-top"><span><span className="logo-nave">NAVE</span> <span className="logo-cafe">Café</span></span><span className="eyebrow">Pase de reserva</span></div>
         <div className="pase-horas">
           <div><small>Desde</small><b className="mono">{hora(r.desde, false)}</b><small>{ampm(r.desde)}</small></div>
           <div className="pase-avion"><Plane size={18} /><small>{durCorta(r.horas)}</small></div>

@@ -30,6 +30,7 @@ export function Encabezado({ reserva = false }: { reserva?: boolean }) {
           <BotonTema />
           <a className="btn-borde" href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
+        <span className="enc-tema-m"><BotonTema /></span>
         <button className="icono enc-menu" aria-label="Menú" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>{abierto ? <X size={24} /> : <Menu size={24} />}</button>
       </div>
       {abierto && (

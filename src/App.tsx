@@ -10,7 +10,7 @@ import Confirmar from './pages/Confirmar'
 import Listo from './pages/Listo'
 import { PanelLayout, Calendario, Bloqueos, Reservas, SalasAdmin, Equipo, HostHoy } from './admin/Panel'
 
-const Arriba = () => { const { pathname } = useLocation(); useEffect(() => scrollTo(0, 0), [pathname]); return null }
+const Arriba = () => { const { pathname } = useLocation(); useEffect(() => { window.scrollTo(0, 0) }, [pathname]); return null }
 const Publica = ({ children }: { children: React.ReactNode }) => <><DemoBanner />{children}</>
 void lazy; void Suspense
 

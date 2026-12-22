@@ -49,7 +49,7 @@ export default function Inicio() {
               <h1 className="titulo-88">Reservá tu sala <span className="grad-texto">desde $15 la hora</span></h1>
               <p className="suave">Sin crear cuenta. Pagás en el local.</p>
             </div>
-            <img className="hero-foto" src={SALAS[3].fotos[0]} alt="Sala Artemis, con pared de ladrillo naranja y televisión" />
+            <img className="hero-foto hide-m" src={SALAS[3].fotos[0]} alt="Sala Artemis, con pared de ladrillo naranja y televisión" />
           </div>
         </section>
         <div className="contenedor"><Buscador />
@@ -58,16 +58,16 @@ export default function Inicio() {
               <div className="tablero-top"><span className="eyebrow ambar">{manana ? 'Libres mañana' : 'Libres hoy'}</span><span className="eyebrow muted">{corto(addDays(new Date(), manana ? 1 : 0)).toUpperCase()}</span></div>
                             {libres.map(({ sala, desde }) => (
                 <div className="fila-tablero" key={sala.id + desde}>
-                  <span className="mono hora-t">{hora(desde, false)}<small>{ampm(desde)}</small></span>
-                  <span className="mono sala-t">{sala.nombre.toUpperCase()}</span>
-                  <span className="hide-m">{sala.personas} personas</span><span className="hide-m">${sala.precioHora} / hora</span>
+                  <div className="fila-id"><span className="mono hora-t">{hora(desde, false)}<small>{ampm(desde)}</small></span>
+                  <span className="mono sala-t">{sala.nombre.toUpperCase()}</span></div>
+                  <span className="hide-m">{sala.personas} personas</span><span className="hide-m">${sala.precioHora} / hora</span><span className="show-m detalle">{sala.personas} personas · ${sala.precioHora} / hora</span>
                   <button className="btn chico" onClick={() => elegir(sala.id, desde)}>Reservar</button>
                 </div>))}
             </section>)}
           <section id="salas" className="seccion">
             <div className="seccion-top"><h2>Salas por hora</h2><p className="suave hide-m">Todas con televisión, aire acondicionado, pizarra, WiFi, agua y café.</p></div>
             {cargando ? <div className="grid-salas">{Array.from({ length: 6 }, (_, i) => <div key={i}><Sk className="foto" /><Sk w="60%" h={20} style={{ marginTop: 12 }} /></div>)}</div> : (
-              <div className="grid-salas">{SALAS.filter(s => s.id !== 'hangar').map(s => (
+              <div className="grid-salas compacta">{SALAS.filter(s => s.id !== 'hangar').map(s => (
                 <article key={s.id} className="tarjeta">
                   <button className="tarjeta-foto" onClick={() => elegir(s.id)} aria-label={`Ver ${s.nombre}`}><img src={s.fotos[0]} alt={`Sala ${s.nombre}`} loading="lazy" /></button>
                   <div className="tarjeta-info"><h3>{s.nombre}</h3><p className="precio">${s.precioHora}<small> / hora</small></p>
