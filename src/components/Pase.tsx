@@ -26,7 +26,7 @@ export function Pase({ r, nombre, referencia, total }: { r: Reserva; nombre: str
         </dl>
       </div>
       <div className="pase-talon">
-        <small>CTL 3</small><b className="mono">{sala.nombre.toUpperCase()}</b><span>{f}</span><span>{hora(r.desde)} a {hora(r.desde + r.horas * 60)}</span>
+        <small>CTL {SALAS.indexOf(sala) + 1}</small><b className="mono">{sala.nombre.toUpperCase()}</b><span>{f}</span><span>{hora(r.desde)} a {hora(r.desde + r.horas * 60)}</span>
         <svg ref={bc} aria-hidden /><small className="mono">{referencia}</small>
       </div>
     </div>
