@@ -63,7 +63,7 @@ export function ReservaDrawer({ r, onCerrar }: { r: Reserva; onCerrar: () => voi
       </>) : (<>
         {tarjeta(e === 'en la sala' ? `Queda ${dur(queda)}` : 'Terminó')}
         <dl className="filas"><div><dt>Llegó</dt><dd>{hora(r.desde - 5)}</dd></div><div><dt>Pagó</dt><dd>{money(pagado)}</dd></div>
-          {e === 'en la sala' && <div><dt>Extender</dt><dd>{libreMas(1) ? <button className="enlace" onClick={() => setVista('ext')}>Extender…</button> : entra ? `No se puede, a la${hora(entra.desde, false).startsWith('1:') ? '' : 's'} ${hora(entra.desde, false)} entra ${entra.titulo}` : 'No se puede, la sala cierra'}</dd></div>}</dl>
+          {e === 'en la sala' && <div><dt>Extender</dt><dd>{libreMas(1) ? <button className="enlace" onClick={() => setVista('ext')}>Sumar horas</button> : entra ? `No se puede, a la${hora(entra.desde, false).startsWith('1:') ? '' : 's'} ${hora(entra.desde, false)} entra ${entra.titulo}` : 'No se puede, la sala cierra'}</dd></div>}</dl>
         <button className="btn sec grande-btn" style={{ marginBottom: 12 }} onClick={() => setToast('Demostración: no se envía ningún mensaje.')}>Escribir por WhatsApp</button>
         <button className="btn sec grande-btn" style={{ marginBottom: 12 }} onClick={() => setToast('Demostración: aquí se elegiría otra hora o sala.')}>Mover a otra hora o sala</button>
         <button className="btn sec grande-btn" onClick={() => setConf(true)}>Liberar la sala ahora</button>
