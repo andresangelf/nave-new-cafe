@@ -13,15 +13,17 @@ import { corto, dur, fromIso, hora, iso, largo, hoy, minutosAhora, esHoy } from 
 import { useCarga } from '../hooks/useCarga'
 
 export function PanelLayout({ rol }: { rol: 'Admin' | 'Host' }) {
-  const links = rol === 'Admin' ? [['/admin', 'Calendario'], ['/admin/reservas', 'Reservas'], ['/admin/bloqueos', 'Bloqueos'], ['/admin/salas', 'Salas'], ['/admin/equipo', 'Equipo'], ['/admin/mas', 'Más']] : [['/host', 'Hoy'], ['/host/calendario', 'Calendario'], ['/host/bloqueos', 'Bloqueos']]
+  const { casos } = useApp(), sin = casos.filter(c => c.estado === 'sin atender').length
+  const links = rol === 'Admin' ? [['/admin', 'Calendario'], ['/admin/reservas', 'Reservas'], ['/admin/casos', 'Casos'], ['/admin/bloqueos', 'Bloqueos'], ['/admin/salas', 'Salas'], ['/admin/cafe', 'Café'], ['/admin/equipo', 'Equipo'], ['/admin/mas', 'Más']] : [['/host', 'Hoy'], ['/host/calendario', 'Calendario'], ['/host/casos', 'Casos'], ['/host/bloqueos', 'Bloqueos']]
+  const marca = (t: string) => t === 'Casos' && sin > 0 ? <>Casos <i className="punto" aria-hidden /> {sin}</> : t
   const [menu, setMenu] = useState(false)
   return (<>
     <DemoBanner />
     <header className="enc"><div className="contenedor enc-fila">
       <Logo extra={rol.toUpperCase()} />
-      <nav className="enc-nav panel-nav" aria-label={`Panel de ${rol}`}>{links.map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => (isActive ? 'activo' : '')}>{t}</NavLink>)}<BotonTema /><Link to="/">Salir</Link></nav>
-      <span className="enc-tema-m"><BotonTema /></span><button className="icono enc-menu" aria-label="Menú" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={24} /> : <Menu size={24} />}</button>
-    </div>{menu && <div className="menu-movil">{links.map(([to, t]) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}>{t}</NavLink>)}<Link to="/">Salir</Link></div>}</header>
+      <nav className="enc-nav panel-nav" aria-label={`Panel de ${rol}`}>{links.map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => (isActive ? 'activo' : '')}>{marca(t)}</NavLink>)}<BotonTema /><Link to="/">Salir</Link></nav>
+      <span className="enc-tema-m"><BotonTema /></span><button className="icono enc-menu menu-con-punto" aria-label={sin > 0 ? `Menú, ${sin} casos sin atender` : 'Menú'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={24} /> : <Menu size={24} />}{sin > 0 && !menu && <i className="punto fijo" aria-hidden />}</button>
+    </div>{menu && <div className="menu-movil">{links.map(([to, t]) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}>{marca(t)}</NavLink>)}<Link to="/">Salir</Link></div>}</header>
     <main className="contenedor panel"><Outlet /></main>
   </>)
 }
