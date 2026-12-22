@@ -17,7 +17,7 @@
 .cf-cod{font-size:13px;letter-spacing:.2em;color:var(--amber);min-width:32px}.cf-sec-cab h3{font-size:24px;font-weight:500;letter-spacing:-.02em;flex:1;color:inherit}
 .cf-tam{display:grid;grid-template-columns:repeat(2,64px);font-size:13px;letter-spacing:.15em;color:var(--on-dark-muted);text-align:right;margin-right:44px;text-transform:uppercase}
 .cf-sec ul{list-style:none;margin:0;padding:0}
-.cf-fila{display:grid;grid-template-columns:1fr auto 44px;align-items:center;column-gap:8px;min-height:60px;border-bottom:1px solid var(--line-on-dark);padding:10px 0}
+.cf-fila{display:grid;grid-template-columns:1fr auto 96px;align-items:center;column-gap:8px;min-height:60px;border-bottom:1px solid var(--line-on-dark);padding:10px 0}
 .cf-fila:last-child{border-bottom:0}
 .cf-nom{display:grid;gap:2px;font-size:18px}.cf-nom small{font-size:14px;color:var(--on-dark-muted)}
 .cf-precios{display:grid;grid-auto-flow:column;grid-auto-columns:64px;justify-items:end;font-size:18px;letter-spacing:.1em;white-space:nowrap}.cf-precios.dos{grid-auto-columns:80px}.cf-precios b{font-weight:700}
@@ -55,3 +55,6 @@
 .cf-nota{padding:0 20px 12px;text-align:left}
 }
 .cf-hero .grad-texto{display:block}
+.cf-cant{justify-self:end;display:inline-flex;align-items:center;gap:2px}.cf-cant b{min-width:22px;text-align:center;font-size:16px;font-weight:700}
+.cf-cant .cf-mas{width:32px;height:32px;border:1.5px solid var(--accent)}
+@media(max-width:760px){.cf-fila{grid-template-columns:1fr auto 96px}}

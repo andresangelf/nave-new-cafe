@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
 import { Encabezado, Pie } from '../components/Chrome'
 import { DotGrid } from '../components/DotGrid'
 import { PESTANAS, SECCIONES, usd, type Producto, type Seccion } from '../data/cafe'
@@ -15,7 +15,10 @@ function Fila({ it, cant, onMas, onMenos, aviso }: { it: Producto; cant: number;
       <div className="cf-nom"><span>{it.nombre}</span>{it.nota && <small>{it.nota}</small>}</div>
       <div className={`cf-precios ${doble ? 'dos' : ''}`}>{it.precios.map((x, i) => <b key={i} className="mono">{it.extra ? '+' : ''}{usd(x)}</b>)}</div>
       {it.extra ? <span className="cf-mas vacio" /> : cant > 0
-        ? <button className="cf-mas cant" onClick={onMenos} aria-label={`Quitar uno de ${it.nombre}. Hay ${cant}`}>{cant}</button>
+        ? <span className="cf-cant" role="group" aria-label={`${it.nombre}, ${cant} en el pedido`}>
+          <button className="cf-mas" onClick={onMenos} aria-label={`Quitar uno de ${it.nombre}`}><Minus size={18} /></button>
+          <b className="mono" aria-live="polite">{cant}</b>
+          <button className="cf-mas" onClick={onMas} aria-label={`Agregar otro ${it.nombre}`}><Plus size={18} /></button></span>
         : <button className="cf-mas" onClick={onMas} aria-label={`Agregar ${it.nombre}`}><Plus size={22} /></button>}
       {aviso && <p className="cf-aviso" role="status">Elegir tamaño y extras todavía no está diseñado. Por ahora solo se agregan productos de un solo precio.</p>}
     </li>
