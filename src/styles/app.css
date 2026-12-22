@@ -281,3 +281,10 @@ svg.lucide{stroke-width:1.75}
 .menu-con-punto .punto.fijo{margin:0}
 .drawer-top{margin-bottom:24px}
 .drawer .resumen-bloq.cal-fondo{background:#00131d !important;background-image:none !important}
+.casos-m{list-style:none;padding:0;margin:0}.casos-m li{padding:20px 0;border-bottom:1px solid var(--line)}
+.casos-m p{margin:10px 0 16px}.caso-m-cab{display:flex;justify-content:space-between;align-items:flex-start;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.caso-m-cab span:first-child{display:flex;flex-direction:column;gap:2px}.caso-m-cab b{font-weight:400;font-size:18px}.caso-m-cab .mono{font-size:22px;font-weight:700}
+@media(max-width:760px){.filtros-casos{grid-template-columns:repeat(3,1fr);gap:8px;max-width:none}.filtros-casos .opcion{padding:0 4px;font-size:14px}
+.cafe-fila.cerrado{grid-template-columns:110px 1fr auto}.cafe-fila.cerrado span{white-space:nowrap}.cafe-fila{padding:20px 0}}
+@media(max-width:760px){.drawer .dos{grid-template-columns:1fr 1fr;gap:12px}.drawer .tres{grid-template-columns:repeat(3,1fr);gap:8px}.drawer .opcion{padding:0 4px;font-size:15px}.drawer .radios-salas{grid-template-columns:1fr 1fr}.drawer .radios-salas .radio{padding:10px;font-size:14px}}
+:root[data-tema='oscuro'] .drawer .resumen-bloq.cal-fondo{background:#012436 !important}

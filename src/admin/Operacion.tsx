@@ -119,16 +119,22 @@ export function Casos({ quien }: { quien: string }) {
   const [tab, setTab] = useState<'sin atender' | 'en curso' | 'resuelto'>('sin atender'), [abierto, setAbierto] = useState<string | null>(null), [toast, setToast] = useState('')
   const n = (e: string) => casos.filter(c => c.estado === e).length
   const lista = casos.filter(c => c.estado === tab).sort((a, b) => b.espera - a.espera), caso = casos.find(c => c.id === abierto)
+  const tomar = (id: string) => { actualizarCaso(id, { estado: 'en curso', tiene: quien }); setToast('Lo tomaste. Demostración: no se abrió ningún chat.') }
   const tabs: [typeof tab, string][] = [['sin atender', `Sin atender, ${n('sin atender')}`], ['en curso', `En curso, ${n('en curso')}`], ['resuelto', 'Resueltos']]
   return (<>
     <div className="panel-top"><h1 className="titulo-40">Casos</h1></div>
     <p className="suave" style={{ marginBottom: 24 }}>Conversaciones que el agente le pasó al equipo. La que más lleva esperando va primero.</p>
     <div className="tres filtros-casos" role="tablist">{tabs.map(([k, t]) => <button key={k} role="tab" aria-selected={tab === k} className={`opcion ${tab === k ? 'elegida' : ''}`} onClick={() => setTab(k)}>{t}</button>)}</div>
-    {lista.length === 0 ? <p className="suave">No hay casos aquí.</p> : <div className="tabla-w"><table className="tabla casos-t"><thead><tr><th>Espera</th><th>Cliente</th><th>Qué necesita</th><th>Lo tiene</th><th /></tr></thead><tbody>{lista.map((c, i) => (
-      <tr key={c.id} className="clic" onClick={() => setAbierto(c.id)}>
-        <td className="mono hora-t2">{c.espera} min{tab === 'sin atender' && c.espera >= 60 && <i className="punto" aria-label="Espera mucho" />}</td>
-        <td>{c.cliente}<br /><small className="suave">{c.canal}</small></td><td>{c.resumen}</td><td className="suave">{c.tiene ?? 'Nadie'}</td>
-        <td onClick={ev => ev.stopPropagation()}>{tab === 'sin atender' && <button className={`btn chico ${i === 0 ? '' : 'sec'}`} onClick={() => { actualizarCaso(c.id, { estado: 'en curso', tiene: quien }); setToast(`Lo tomaste. Demostración: no se abrió ningún chat.`) }}>Tomar</button>}</td></tr>))}</tbody></table></div>}
+    {lista.length === 0 ? <p className="suave">No hay casos aquí.</p> : <>
+      <div className="tabla-w hide-m"><table className="tabla casos-t"><thead><tr><th>Espera</th><th>Cliente</th><th>Qué necesita</th><th>Lo tiene</th><th /></tr></thead><tbody>{lista.map((c, i) => (
+        <tr key={c.id} className="clic" onClick={() => setAbierto(c.id)}>
+          <td className="mono hora-t2">{c.espera} min{tab === 'sin atender' && c.espera >= 60 && <i className="punto" aria-label="Espera mucho" />}</td>
+          <td>{c.cliente}<br /><small className="suave">{c.canal}</small></td><td>{c.resumen}</td><td className="suave">{c.tiene ?? 'Nadie'}</td>
+          <td onClick={ev => ev.stopPropagation()}>{tab === 'sin atender' && <button className={`btn chico ${i === 0 ? '' : 'sec'}`} onClick={() => tomar(c.id)}>Tomar</button>}</td></tr>))}</tbody></table></div>
+      <ul className="casos-m show-m">{lista.map((c, i) => <li key={c.id}>
+        <button className="caso-m-cab" onClick={() => setAbierto(c.id)}><span><b>{c.cliente}</b><small className="suave">{c.canal}</small></span><span className="mono hora-t2">{tab === 'sin atender' && c.espera >= 60 && <i className="punto" aria-label="Espera mucho" />}{c.espera} min</span></button>
+        <p className="suave">{c.resumen}</p>
+        {tab === 'sin atender' && <button className={`btn grande-btn ${i === 0 ? '' : 'sec'}`} onClick={() => tomar(c.id)}>Tomar</button>}</li>)}</ul></>}
     {caso && <Panel nombre={caso.cliente} onCerrar={() => setAbierto(null)}>
       <Cabecera titulo={caso.cliente} onCerrar={() => setAbierto(null)} />
       <div className="resumen-bloq cal-fondo"><p className="mono sala-t ambar grande">{caso.canal.toUpperCase()}</p><p>Espera hace {caso.espera} min</p><p className="muted">{caso.cita}</p></div>
