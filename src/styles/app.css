@@ -200,3 +200,31 @@ svg.lucide{stroke-width:1.75}
 .sem-fila .cal-sala{font-size:clamp(18px,1.6vw,22px)}
 @media(max-width:760px){.nav-dia .dia-m{order:2;flex:1;text-align:center}.nav-dia button:last-of-type{order:3}.cal-m-top .sala-t{font-size:20px}.cal-m-pista{height:32px}}
 @media(max-width:760px){.host-tit{font-size:24px;font-weight:500;letter-spacing:-.01em}.host-m b{font-weight:400}.host-m .hora-t2{font-size:22px}}
+
+/* Menú abierto en celular: pantalla completa, Figma 1205:2522 */
+@media(max-width:760px){
+.menu-movil{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:0;padding:0;border:0;background:#00131d;color:#fff5ee;font-size:inherit}
+.menu-movil .logo{--logo-acento:#e55c41;color:#fff5ee}
+.menu-cab{height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,245,238,.2)}
+.menu-cab-acc{display:flex;gap:18px;align-items:center}.menu-cab .icono{color:#fff5ee;display:grid;place-items:center}
+.menu-links{display:flex;flex-direction:column;align-items:flex-start;gap:34px;padding:38px 20px;flex:1}
+.menu-links a{font-size:40px;line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#fff5ee;text-decoration:none}
+.menu-tema{display:flex;align-items:center;gap:14px;background:none;border:0;color:#fff5ee;font:inherit;font-size:16px;padding:0;margin-top:4px;cursor:pointer}
+.menu-wa{margin:0 20px 32px;height:56px;display:grid;place-items:center;border:1.5px solid #fff5ee;color:#fff5ee;border-radius:999px;text-decoration:none;font-size:16px}
+}
+
+/* Foto ampliada: fondo sólido, flechas y contador, Figma 1203:1919 */
+.visor{background:#00131d;outline:0}.visor img{max-width:min(67vw,1000px);max-height:86vh;border-radius:6px;object-fit:contain}
+.visor-flecha{position:absolute;top:50%;translate:0 -50%;color:#fff5ee}.visor-flecha.izq{left:80px}.visor-flecha.der{right:80px}
+.visor-n{position:absolute;bottom:32px;left:0;right:0;text-align:center;color:#fff5ee;font-size:16px}.visor .cerrar{top:40px;right:80px}
+@media(max-width:760px){.visor img{max-width:100%;max-height:76vh}.visor-flecha.izq{left:8px}.visor-flecha.der{right:8px}.visor .cerrar{top:12px;right:12px}}
+
+/* Selector en celular: hoja inferior con título y botón fijo, Figma 1205:2465 */
+@media(max-width:760px){
+.sel-fondo{position:fixed;inset:0;z-index:29;background:#00131d99}
+.selector{z-index:31;padding:0 18px 0;gap:0;max-height:88vh;border:0;box-shadow:none}
+.sel-cab{display:flex;justify-content:space-between;align-items:center;padding:22px 0 14px;font-size:20px;font-weight:500;position:sticky;top:0;background:var(--surface);z-index:2}
+.sel-mes b{font-weight:400;font-size:16px}
+.sel-dur .opcion{border-color:transparent;background:none;color:var(--ink)}.sel-dur .opcion.elegida{background:var(--ink);color:var(--amber);border:1.5px solid var(--amber)}
+.sel-listo{position:sticky;bottom:0;width:100%;margin:12px 0 18px!important;z-index:2}
+}

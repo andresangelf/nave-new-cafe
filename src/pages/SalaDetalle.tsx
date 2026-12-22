@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Armchair, Coffee, Presentation, Snowflake, Tv, Wifi, TriangleAlert, ChevronDown, X } from 'lucide-react'
+import { ArrowLeft, Armchair, Coffee, Presentation, Snowflake, Tv, Wifi, TriangleAlert, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { Encabezado, Pie } from '../components/Chrome'
 import { Select } from '../components/Campos'
 import { SelectorFechaHora } from '../components/SelectorFechaHora'
@@ -65,7 +65,13 @@ export default function SalaDetalle() {
         <section className="incluye"><h2>Incluye</h2><ul>{INCLUYE.map(([I, t]) => <li key={t}><I size={22} />{t}</li>)}</ul></section>
       </main>
       <div className="barra-m show-m"><div><b>${total}</b><small>{dur(v.horas).split(' · ')[0]}</small></div><button className="btn" disabled={!libre || cargando} onClick={() => { setSala(sala.id); setBusqueda({ ...b, fecha, personas, horas: v.horas }); nav('/confirmar') }}>Reservar</button></div>
-      {foto && <div className="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setFoto(null)}><button className="icono cerrar" aria-label="Cerrar"><X size={28} /></button><img src={foto} alt="" /></div>}
+      {foto && (() => { const i = sala.fotos.indexOf(foto), n = sala.fotos.length, ir = (d: number) => setFoto(sala.fotos[(i + d + n) % n])
+        return <div className="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setFoto(null)} onKeyDown={e => { if (e.key === 'Escape') setFoto(null); if (e.key === 'ArrowRight') ir(1); if (e.key === 'ArrowLeft') ir(-1) }} tabIndex={-1} ref={el => el?.focus()}>
+          <button className="icono cerrar" aria-label="Cerrar" onClick={() => setFoto(null)}><X size={28} /></button>
+          {n > 1 && <button className="icono visor-flecha izq" aria-label="Foto anterior" onClick={e => { e.stopPropagation(); ir(-1) }}><ChevronLeft size={28} /></button>}
+          <img src={foto} alt="" onClick={e => e.stopPropagation()} />
+          {n > 1 && <button className="icono visor-flecha der" aria-label="Foto siguiente" onClick={e => { e.stopPropagation(); ir(1) }}><ChevronRight size={28} /></button>}
+          <p className="visor-n">{i + 1} de {n}</p></div> })()}
       <Pie />
     </>
   )

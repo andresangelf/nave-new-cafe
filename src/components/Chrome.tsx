@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import { NEGOCIO } from '../data/salas'
 import { useTema } from '../hooks/useTema'
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logoPaths'
@@ -20,6 +20,7 @@ const wa = `https://wa.me/${NEGOCIO.telefono.replace(/\D/g, '')}`
 
 export function Encabezado({ reserva = false }: { reserva?: boolean }) {
   const [abierto, setAbierto] = useState(false)
+  const { tema, alternar } = useTema()
   return (
     <header className="enc">
       <div className="contenedor enc-fila">
@@ -34,11 +35,16 @@ export function Encabezado({ reserva = false }: { reserva?: boolean }) {
         <button className="icono enc-menu" aria-label="Menú" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>{abierto ? <X size={24} /> : <Menu size={24} />}</button>
       </div>
       {abierto && (
-        <div className="menu-movil">
-          <a href="/#salas" onClick={() => setAbierto(false)}>Salas</a>
-          <a href="https://nave.company" target="_blank" rel="noreferrer">Café</a>
-          <a href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a>
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><BotonTema /><a className="btn-borde" href={wa}>WhatsApp</a></div>
+        <div className="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+          <div className="menu-cab"><Logo /><span className="menu-cab-acc"><a className="icono" href={wa} target="_blank" rel="noreferrer" aria-label="Escribinos por WhatsApp"><MessageCircle size={22} /></a>
+            <button className="icono" aria-label="Cerrar menú" onClick={() => setAbierto(false)}><X size={24} /></button></span></div>
+          <nav className="menu-links">
+            <a href="/#salas" onClick={() => setAbierto(false)}>Salas</a>
+            <a href="https://nave.company" target="_blank" rel="noreferrer">Café</a>
+            <a href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a>
+            <button className="menu-tema" onClick={alternar}>{tema === 'claro' ? <Moon size={22} /> : <Sun size={22} />}{tema === 'claro' ? 'Modo oscuro' : 'Modo claro'}</button>
+          </nav>
+          <a className="btn-borde menu-wa" href={wa} target="_blank" rel="noreferrer">Escribinos por WhatsApp</a>
         </div>
       )}
     </header>

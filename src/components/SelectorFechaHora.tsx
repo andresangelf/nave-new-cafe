@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addMonths, eachDayOfInterval, endOfMonth, format, getDay, isSameDay, isSameMonth, startOfMonth } from 'date-fns'
 import { es } from 'date-fns/locale'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { APERTURA, cerrado, cierre, dur, fromIso, hoy, hora, iso } from '../lib/fechas'
 import { ocupada, type Bloqueo, type Reserva } from '../lib/demo'
 import type { Sala } from '../data/salas'
@@ -26,7 +26,10 @@ export function SelectorFechaHora({ sala, valor, onChange, bloqueos, extra, onCe
   for (let m = APERTURA; m < cierre(f); m += 30) slots.push(m)
 
   return (
+    <>
+    <div className="sel-fondo show-m" aria-hidden />
     <div className="selector" role="dialog" aria-label="Elegir día y hora" ref={ref}>
+      <div className="sel-cab show-m"><b>Día y hora</b><button className="icono" onClick={onCerrar} aria-label="Cerrar"><X size={22} /></button></div>
       <div className="sel-cal">
         <div className="sel-mes"><button className="icono" onClick={() => setMes(addMonths(mes, -1))} aria-label="Mes anterior"><ChevronLeft size={18} /></button>
           <b>{format(mes, 'LLLL yyyy', { locale: es }).replace(/^./, c => c.toUpperCase())}</b>
@@ -51,8 +54,9 @@ export function SelectorFechaHora({ sala, valor, onChange, bloqueos, extra, onCe
               return <button key={m} disabled={oc} aria-pressed={valor.desde === m} className={`hora mono ${valor.desde === m ? 'elegida' : ''} ${oc ? 'ocupada' : ''}`} onClick={() => { onChange({ ...valor, desde: m }) }}>{hora(m, false)}</button>
             })}</div></div>
         ))}
-        <button className="btn" style={{ marginTop: 16 }} onClick={onCerrar}>Listo</button>
+        <button className="btn sel-listo" style={{ marginTop: 16 }} onClick={onCerrar}><span className="hide-m">Listo</span><span className="show-m">Listo, {hora(valor.desde)} a {hora(valor.desde + valor.horas * 60)}</span></button>
       </div>
     </div>
+    </>
   )
 }
