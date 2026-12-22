@@ -29,17 +29,17 @@ export function PanelLayout({ rol }: { rol: 'Admin' | 'Host' }) {
 }
 
 export type Item = { key: string; sala: string; desde: number; fin: number; titulo: string; sub: string; bloqueo?: boolean }
-export function itemsDelDia(fecha: string, extra: Reserva[], bloqueos: Bloqueo[]): Item[] {
-  const rs = [...reservasDelDia(fecha), ...extra.filter(r => r.fecha === fecha)].map<Item>(r => ({ key: r.id, sala: r.sala, desde: r.desde, fin: r.desde + r.horas * 60, titulo: r.nombre, sub: `${hora(r.desde, false)} a ${hora(r.desde + r.horas * 60, false)}` }))
+export function itemsDelDia(fecha: string, extra: Reserva[], bloqueos: Bloqueo[], ext: Record<string, number> = {}): Item[] {
+  const rs = [...reservasDelDia(fecha), ...extra.filter(r => r.fecha === fecha)].map<Item>(r => ({ key: r.id, sala: r.sala, desde: r.desde, fin: r.desde + (r.horas + (ext[r.id] ?? 0)) * 60, titulo: r.nombre, sub: `${hora(r.desde, false)} a ${hora(r.desde + r.horas * 60, false)}` }))
   const bs = bloqueos.filter(b => fecha >= b.fecha && fecha <= b.hasta).flatMap(b => b.salas.map<Item>(s => ({ key: b.id + s, sala: s, desde: b.desde ?? 7 * 60, fin: b.hastaMin ?? 19 * 60, titulo: b.motivo, sub: b.desde == null ? 'Todo el día' : `${hora(b.desde, false)} a ${hora(b.hastaMin!, false)}`, bloqueo: true })))
   return [...rs, ...bs]
 }
 
 export function Calendario() {
-  const { reservas, bloqueos } = useApp()
+  const { reservas, bloqueos, extras } = useApp()
   const [dia, setDia] = useState(hoy()), [vista, setVista] = useState<'dia' | 'semana'>('dia'), [abierto, setAbierto] = useState(false)
   const f = iso(dia), cargando = useCarga(600, f + vista)
-  const items = useMemo(() => itemsDelDia(f, reservas, bloqueos), [f, reservas, bloqueos])
+  const items = useMemo(() => itemsDelDia(f, reservas, bloqueos, extras), [f, reservas, bloqueos, extras])
   const H0 = 7 * 60, H1 = 19 * 60, pct = (m: number) => ((m - H0) / (H1 - H0)) * 100
   return (<>
     <div className="panel-top">
@@ -111,14 +111,14 @@ const inicioSemana = (d: Date) => addDays(d, -((d.getDay() + 6) % 7))
 const rangoSemana = (d: Date) => { const a = inicioSemana(d), b = addDays(a, 6); return `${a.getDate()} al ${b.getDate()} de ${format(b, 'MMMM', { locale: es })}` }
 
 function Semana({ dia, reservas, bloqueos, onDia }: { dia: Date; items: typeof itemsDelDia; reservas: Reserva[]; bloqueos: Bloqueo[]; onDia: (d: Date) => void }) {
-  const ini = inicioSemana(dia), dias = Array.from({ length: 7 }, (_, i) => addDays(ini, i))
+  const { extras } = useApp(), ini = inicioSemana(dia), dias = Array.from({ length: 7 }, (_, i) => addDays(ini, i))
   const celdas = (sala: string) => {
     const out: { d0: number; span: number; bloq?: Item; n?: number }[] = []
     let i = 0
     while (i < 7) {
-      const its = itemsDelDia(iso(dias[i]), reservas, bloqueos).filter(x => x.sala === sala)
+      const its = itemsDelDia(iso(dias[i]), reservas, bloqueos, extras).filter(x => x.sala === sala)
       const b = its.find(x => x.bloqueo)
-      if (b && b.sub === 'Todo el día') { let j = i + 1; while (j < 7 && itemsDelDia(iso(dias[j]), reservas, bloqueos).some(x => x.sala === sala && x.bloqueo && x.titulo === b.titulo && x.sub === 'Todo el día')) j++; out.push({ d0: i, span: j - i, bloq: b }); i = j }
+      if (b && b.sub === 'Todo el día') { let j = i + 1; while (j < 7 && itemsDelDia(iso(dias[j]), reservas, bloqueos, extras).some(x => x.sala === sala && x.bloqueo && x.titulo === b.titulo && x.sub === 'Todo el día')) j++; out.push({ d0: i, span: j - i, bloq: b }); i = j }
       else { out.push({ d0: i, span: 1, bloq: b, n: its.filter(x => !x.bloqueo).length }); i++ }
     }
     return out

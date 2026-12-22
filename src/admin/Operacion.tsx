@@ -35,7 +35,7 @@ export function ReservaDrawer({ r, onCerrar }: { r: Reserva; onCerrar: () => voi
   const pct = Math.max(0, Math.min(100, ((ahora - r.desde) / (fin - r.desde)) * 100)), queda = Math.max(0, fin - ahora)
   const pagado = s.precioHora * r.horas - (esi ? descuentoEsi(s.precioHora * r.horas) : 0)
   const tarjeta = (linea: string) => (
-    <div className="resumen-bloq cal-fondo"><p className="mono sala-t ambar grande">{s.nombre.split(' ')[0].toUpperCase()}</p><p>Hoy de {hora(r.desde)} a {hora(fin)}</p><p className="muted">{r.personas} personas · {tel(r)}</p>
+    <div className="resumen-bloq cal-fondo"><p className="mono sala-t ambar grande">{s.nombre.split(' ')[0].toUpperCase()}</p><p>{r.fecha === iso(hoy()) ? 'Hoy' : corto(fromIso(r.fecha))} de {hora(r.desde)} a {hora(fin)}</p><p className="muted">{r.personas} personas · {tel(r)}</p>
       {e === 'en la sala' && <div className="barra-prog" role="progressbar" aria-valuenow={Math.round(pct)}><i style={{ width: `${pct}%` }} /></div>}<p>{linea}</p></div>)
 
   if (vista === 'ext') {
@@ -54,7 +54,7 @@ export function ReservaDrawer({ r, onCerrar }: { r: Reserva; onCerrar: () => voi
     <Panel nombre={r.nombre} onCerrar={onCerrar}>
       <Cabecera titulo={r.nombre} onCerrar={onCerrar} />
       {e === 'por cobrar' ? (<>
-        {tarjeta(ahora < r.desde ? `Entra en ${dur(r.desde - ahora)}` : `Debía entrar hace ${dur(ahora - r.desde)}`)}
+        {tarjeta(r.fecha > iso(hoy()) ? `Entra a las ${hora(r.desde, false)}` : ahora < r.desde ? `Entra en ${dur(r.desde - ahora)}` : `Debía entrar hace ${dur(ahora - r.desde)}`)}
         <dl className="filas"><div><dt>{horas === 1 ? '1 hora' : `${horas} horas`}</dt><dd>{money(bruto)}</dd></div>{esi && <div><dt>Descuento de ESI</dt><dd>−{money(dto)}</dd></div>}<div><dt>Total</dt><dd>{money(bruto - dto)}</dd></div></dl>
         {esi && <><label className={`check-caja ${carne ? 'on' : ''}`}><input type="checkbox" checked={carne} onChange={ev => setCarne(ev.target.checked)} /><Check />Vi el carné de ESI</label><p className="suave chico-t">Sin carné, cobrá {money(bruto)}.</p></>}
         <button className="btn grande-btn" style={{ marginBottom: 12 }} onClick={() => { marcar(r.id, 'en la sala'); onCerrar() }}>Llegó y pagó {money(cobro)}</button>

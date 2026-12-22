@@ -56,7 +56,7 @@ export function HostHoy() {
   const [ver, setVer] = useState<Reserva | null>(null), [nueva, setNueva] = useState(false), { marcar, extras } = useApp()
   const todas = [...reservasDelDia(f), ...reservas.filter(r => r.fecha === f)].sort((a, b) => a.desde - b.desde)
   const vivas = todas.filter(r => est(r) !== 'terminó'), primero = vivas.find(r => est(r) === 'por cobrar')?.id
-  const ahora = minutosAhora(), items = itemsDelDia(f, reservas, bloqueos)
+  const ahora = minutosAhora(), items = itemsDelDia(f, reservas, bloqueos, extras)
   const sit = (id: string) => { const it = items.find(i => i.sala === id && i.desde <= ahora && i.fin > ahora); const sig = items.filter(i => i.sala === id && i.desde > ahora).sort((a, b) => a.desde - b.desde)[0]
     return it ? (it.bloqueo ? ['Bloqueada', it.fin >= 19 * 60 ? 'todo el día' : `hasta las ${hora(it.fin, false)}`] : ['Ocupada', `hasta la${hora(it.fin, false).startsWith('1:') ? '' : 's'} ${hora(it.fin, false)}`]) : ['Libre', sig ? `hasta las ${hora(sig.desde, false)}` : 'resto del día'] }
   return (<>
