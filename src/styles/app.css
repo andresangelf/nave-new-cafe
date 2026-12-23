@@ -298,3 +298,5 @@ svg.lucide{stroke-width:1.75}
 :root[data-tema='oscuro'] .drawer .resumen-bloq.cal-fondo{background:#00131d !important}
 .ped-tabs{display:none!important}@media(max-width:760px){.ped-tabs{display:grid!important;margin-bottom:8px}}
 .confirmar .fac{margin:8px 0 16px}
+.drawer .filas dt{color:var(--ink)}
+.drawer .h-s{font-size:20px;font-weight:500;margin:20px 0 6px}
