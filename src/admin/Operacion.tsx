@@ -56,7 +56,7 @@ export function ReservaDrawer({ r, onCerrar }: { r: Reserva; onCerrar: () => voi
       {e === 'por cobrar' ? (<>
         {tarjeta(r.fecha > iso(hoy()) ? `Entra a las ${hora(r.desde, false)}` : ahora < r.desde ? `Entra en ${dur(r.desde - ahora)}` : `Debía entrar hace ${dur(ahora - r.desde)}`)}
         <dl className="filas"><div><dt>{horas === 1 ? '1 hora' : `${horas} horas`}</dt><dd>{money(bruto)}</dd></div>{esi && <div><dt>Descuento de ESI</dt><dd>−{money(dto)}</dd></div>}<div><dt>Total</dt><dd>{money(bruto - dto)}</dd></div></dl>
-        {esi && <><label className={`check-caja ${carne ? 'on' : ''}`}><input type="checkbox" checked={carne} onChange={ev => setCarne(ev.target.checked)} /><Check />Vi el carné de ESI</label><p className="suave chico-t">Sin carné, cobrá {money(bruto)}.</p></>}
+        {esi && <><label className={`check-caja ${carne ? 'on' : ''}`}><input type="checkbox" checked={carne} onChange={ev => setCarne(ev.target.checked)} /><Check />Vi el carné de ESI</label><p className="suave chico-t">Sin carné, cobra {money(bruto)}.</p></>}
         <button className="btn grande-btn" style={{ marginBottom: 12 }} onClick={() => { marcar(r.id, 'en la sala'); onCerrar() }}>Llegó y pagó {money(cobro)}</button>
         <button className="btn sec grande-btn" style={{ marginBottom: 12 }} onClick={() => setToast('Demostración: aquí se elegiría otra hora o sala.')}>Mover a otra hora o sala</button>
         <button className="btn sec grande-btn" onClick={() => { marcar(r.id, 'no vino'); onCerrar() }}>No vino</button>
@@ -87,7 +87,7 @@ export function NuevaReserva({ onCerrar }: { onCerrar: () => void }) {
   const libres = useMemo(() => horas > 0 ? salasLibres({ personas, fecha, desde, horas }, bloqueos, reservas) : [], [personas, fecha, desde, horas, bloqueos, reservas])
   const sala = libres.find(x => x.id === elegida) ?? libres[0]
   const reservar = () => {
-    if (nombre.trim().length < 2) return setErr('Escribí el nombre.')
+    if (nombre.trim().length < 2) return setErr('Escribe el nombre.')
     if (!sala) return setErr('No hay salas libres a esa hora.')
     agregarReserva({ id: crypto.randomUUID(), sala: sala.id, fecha, desde, horas, nombre: nombre.trim(), personas, estado: 'pendiente', origen })
     setToast(`${sala.nombre} reservada para ${nombre.trim()}. Demostración: no se envió ningún mensaje.`); setTimeout(onCerrar, 1200)
@@ -103,7 +103,7 @@ export function NuevaReserva({ onCerrar }: { onCerrar: () => void }) {
       <div className="dos"><label className="campo"><span>Desde</span><select value={desde} onChange={e => { const d = +e.target.value; setDesde(d); if (hasta <= d) setHasta(d + 60) }}>{slots.slice(0, -1).map(m => <option key={m} value={m}>{hora(m)}</option>)}</select></label>
         <label className="campo"><span>Hasta</span><select value={hasta} onChange={e => setHasta(+e.target.value)}>{slots.filter(m => m > desde).map(m => <option key={m} value={m}>{hora(m)}</option>)}</select></label></div>
       <p className="h-s">Salas libres a esa hora</p>
-      {libres.length === 0 ? <p className="suave">No hay salas libres a esa hora. Probá con otra hora o más personas.</p> : <div className="dos radios-salas" role="radiogroup">{libres.map(x => <label key={x.id} className={`radio ${sala?.id === x.id ? 'on' : ''}`}><input type="radio" name="sala-n" checked={sala?.id === x.id} onChange={() => setElegida(x.id)} />{x.nombre}, ${x.precioHora * horas}</label>)}</div>}
+      {libres.length === 0 ? <p className="suave">No hay salas libres a esa hora. Prueba con otra hora o más personas.</p> : <div className="dos radios-salas" role="radiogroup">{libres.map(x => <label key={x.id} className={`radio ${sala?.id === x.id ? 'on' : ''}`}><input type="radio" name="sala-n" checked={sala?.id === x.id} onChange={() => setElegida(x.id)} />{x.nombre}, ${x.precioHora * horas}</label>)}</div>}
       {sala && <div className="resumen-bloq cal-fondo"><p className="mono sala-t ambar grande">{sala.nombre.toUpperCase()}</p><p>{iso(hoy()) === fecha ? 'Hoy' : corto(f)} de {hora(desde)} a {hora(hasta)}, {personas} personas</p><p className="muted">${sala.precioHora * horas}, se pagan antes de entrar</p></div>}
       {err && <p className="campo-err" role="alert">{err}</p>}
       <button className="btn grande-btn" disabled={!sala} onClick={reservar}>Reservar {sala?.nombre ?? ''}</button>
@@ -157,7 +157,7 @@ export function CafeAdmin() {
   const Fila = ({ a, b, c }: { a: string; b: React.ReactNode; c?: React.ReactNode }) => <div className="cafe-fila"><span className="suave">{a}</span><span>{b}</span>{c && <span className="suave">{c}</span>}</div>
   return (<>
     <div className="panel-top"><h1 className="titulo-40">Café</h1></div>
-    <p className="suave" style={{ marginBottom: 32 }}>El sitio y el agente de mensajes leen estos datos. Lo que cambiés acá cambia en los dos.</p>
+    <p className="suave" style={{ marginBottom: 32 }}>El sitio y el agente de mensajes leen estos datos. Lo que cambies aquí cambia en los dos.</p>
     <div className="cafe-grid">
       <section><div className="cafe-cab"><h2>Horario</h2>{ed('Editar')}</div>{dias.map(d => <Fila key={d} a={d} b="7:00 a. m. a 7:00 p. m." />)}<Fila a="Domingo" b="7:00 a. m. a 6:00 p. m." /></section>
       <section><div className="cafe-cab"><h2>Días cerrados</h2>{ed('Agregar día')}</div>{cerrados.map(([d]) => <div className="cafe-fila cerrado" key={d}><b className="mono">{d}</b><span>Todo el día</span><span className="suave">Cada año</span></div>)}</section>

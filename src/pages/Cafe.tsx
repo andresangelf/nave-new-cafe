@@ -1,83 +1,78 @@
-import { useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Minus, Plus } from 'lucide-react'
 import { Encabezado, Pie } from '../components/Chrome'
 import { DotGrid } from '../components/DotGrid'
 import { PESTANAS, SECCIONES, usd, type Producto, type Seccion } from '../data/cafe'
 import '../styles/cafe.css'
-
-type Linea = { id: string; nombre: string; precio: number; cantidad: number }
+import { Cantidad, Opciones, TuPedido } from '../components/PedidoPaneles'
+import { opcionesDe, usePedido, type Linea } from '../lib/pedido'
 const sec = (id: string) => SECCIONES.find(s => s.id === id)!
 
-function Fila({ it, cant, onMas, onMenos, aviso }: { it: Producto; cant: number; onMas: () => void; onMenos: () => void; aviso: boolean }) {
-  const doble = it.precios.length === 2
+function Fila({ it }: { it: Producto }) {
+  const { lineas, agregar, sumar } = usePedido(), { abrir, verPedido } = useContext(Acc)
+  const mias = lineas.filter(l => l.id === it.id), cant = mias.reduce((a, l) => a + l.cant, 0), doble = it.precios.length === 2
+  const unica = mias.length === 1 ? mias[0] : null
+  const mas = () => (doble ? abrir(it) : agregar(it, null))
+  const menos = () => (mias.length > 1 ? verPedido() : sumar(mias[0].key, -1))
   return (
-    <li className="cf-fila">
-      <div className="cf-nom"><span>{it.nombre}</span>{it.nota && <small>{it.nota}</small>}</div>
+    <li className={`cf-fila ${it.agotado ? 'agotado' : ''} ${unica?.opc ? 'en-ped' : ''}`}>
+      <div className="cf-nom"><span>{it.nombre}</span>{it.agotado ? <small>Agotado</small> : it.nota && <small>{it.nota}</small>}
+        {unica?.detalle && <small className="cf-det">{unica.detalle}</small>}</div>
       <div className={`cf-precios ${doble ? 'dos' : ''}`}>{it.precios.map((x, i) => <b key={i} className="mono">{it.extra ? '+' : ''}{usd(x)}</b>)}</div>
-      {it.extra ? <span className="cf-mas vacio" /> : cant > 0
-        ? <span className="cf-cant" role="group" aria-label={`${it.nombre}, ${cant} en el pedido`}>
-          <button className="cf-mas" onClick={onMenos} aria-label={`Quitar uno de ${it.nombre}`}><Minus size={18} /></button>
-          <b className="mono" aria-live="polite">{cant}</b>
-          <button className="cf-mas" onClick={onMas} aria-label={`Agregar otro ${it.nombre}`}><Plus size={18} /></button></span>
-        : <button className="cf-mas" onClick={onMas} aria-label={`Agregar ${it.nombre}`}><Plus size={22} /></button>}
-      {aviso && <p className="cf-aviso" role="status">Elegir tamaño y extras todavía no está diseñado. Por ahora solo se agregan productos de un solo precio.</p>}
+      {unica?.opc && <b className="cf-elegido mono">{usd(unica.unit)}</b>}
+      {it.extra || it.agotado ? <span className="cf-mas vacio" /> : <span className="cf-ctrl">
+        {cant > 0 && <><button className="cf-mas" onClick={menos} aria-label={`Quitar uno de ${it.nombre}`}><Minus size={18} /></button><b className="cf-n mono" aria-live="polite">{cant}</b></>}
+        <button className="cf-mas" onClick={mas} aria-label={`Agregar ${it.nombre}`}><Plus size={22} /></button></span>}
     </li>
   )
 }
+const Acc = createContext<{ abrir: (p: Producto) => void; verPedido: () => void }>({ abrir: () => {}, verPedido: () => {} })
 
-function Bloque({ s, lineas, tocar, aviso }: { s: Seccion; lineas: Linea[]; tocar: (it: Producto, d: 1 | -1) => void; aviso: string | null }) {
+function Bloque({ s }: { s: Seccion }) {
   return (
     <section id={`cf-${s.id}`} className={`cf-sec cf-${s.id}`} aria-labelledby={`t-${s.id}`}>
       <header className="cf-sec-cab"><span className="cf-cod mono">{s.codigo}</span><h3 id={`t-${s.id}`}>{s.titulo}</h3>
         {s.tamanos && <span className="cf-tam mono"><span>{s.tamanos[0]}</span><span>{s.tamanos[1]}</span></span>}</header>
-      <ul>{s.items.map(it => <Fila key={it.id} it={it} cant={lineas.find(l => l.id === it.id)?.cantidad ?? 0} aviso={aviso === it.id}
-        onMas={() => tocar(it, 1)} onMenos={() => tocar(it, -1)} />)}</ul>
+      <ul>{s.items.map(it => <Fila key={it.id} it={it} />)}</ul>
     </section>
   )
 }
 
 export default function Cafe() {
-  const [entrega, setEntrega] = useState<'llevar' | 'sala'>('llevar')
-  const [lineas, setLineas] = useState<Linea[]>([])
-  const [aviso, setAviso] = useState<string | null>(null)
-  const [nota, setNota] = useState(false)
-  const [activa, setActiva] = useState('esp')
-
-  const tocar = (it: Producto, d: 1 | -1) => {
-    if (it.precios.length > 1) { setAviso(it.id); return }
-    setAviso(null)
-    setLineas(ls => { const e = ls.find(l => l.id === it.id)
-      if (!e) return d > 0 ? [...ls, { id: it.id, nombre: it.nombre, precio: it.precios[0], cantidad: 1 }] : ls
-      const c = e.cantidad + d; return c <= 0 ? ls.filter(l => l !== e) : ls.map(l => l === e ? { ...l, cantidad: c } : l) })
-  }
-  const total = lineas.reduce((a, l) => a + l.precio * l.cantidad, 0), n = lineas.reduce((a, l) => a + l.cantidad, 0)
-  const resumen = useMemo(() => { const nom = lineas.map(l => (l.cantidad > 1 ? `${l.cantidad} ` : '') + l.nombre.toLowerCase()); return nom.length < 2 ? nom.join('') : nom.slice(0, -1).join(', ') + ' y ' + nom[nom.length - 1] }, [lineas])
+  const { entrega, setEntrega, n, total, lineas, deshacer, limpiarAviso, setSalaRef } = usePedido()
+  const [activa, setActiva] = useState('esp'), [opc, setOpc] = useState<{ p: Producto; editar?: Linea } | null>(null), [ver, setVer] = useState(false)
+  const [params] = useSearchParams()
+  useEffect(() => { const r = params.get('sala'); if (r) { setSalaRef(r); setEntrega('sala') } }, [params, setSalaRef, setEntrega])
+  useEffect(() => { if (!deshacer) return; const t = setTimeout(limpiarAviso, 6000); return () => clearTimeout(t) }, [deshacer, limpiarAviso])
+  const resumen = useMemo(() => { const nom = lineas.map(l => (l.cant > 1 ? `${l.cant} ` : '') + l.nombre.toLowerCase()); return nom.length < 2 ? nom.join('') : nom.slice(0, -1).join(', ') + ' y ' + nom[nom.length - 1] }, [lineas])
+  const prodDe = (id: string) => SECCIONES.flatMap(x => x.items).find(i => i.id === id)!
 
   useEffect(() => {
     const els = PESTANAS.map(p => document.getElementById(`cf-${p.seccion}`)!).filter(Boolean)
     const o = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setActiva(v.target.id.replace('cf-', '')) }, { rootMargin: '-140px 0px -60% 0px' })
     els.forEach(e => o.observe(e)); return () => o.disconnect()
   }, [])
-  useEffect(() => { if (!nota) return; const t = setTimeout(() => setNota(false), 5000); return () => clearTimeout(t) }, [nota])
   const ir = (id: string) => { setActiva(id); document.getElementById(`cf-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
-  const bp = (id: string) => <Bloque s={sec(id)} lineas={lineas} tocar={tocar} aviso={aviso} />
+  const bp = (id: string) => <Bloque s={sec(id)} />
 
   return (
     <>
       <Encabezado />
+      <Acc.Provider value={{ abrir: p => setOpc({ p }), verPedido: () => setVer(true) }}>
       <main className="fondo-claro cafe">
         <section className="hero cf-hero" data-trama>
           <div className="trama" aria-hidden><DotGrid /></div>
           <div className="contenedor hero-grid">
             <div className="hero-txt">
               <h1 className="titulo-88">Café de <span className="grad-texto">especialidad</span></h1>
-              <p className="suave">Vení cuando quieras, sin reservar.<br />Si estás en una sala, te lo llevamos.</p>
-              <div className="cf-entrega" role="radiogroup" aria-label="¿Cómo lo querés?">
+              <p className="suave">Ven cuando quieras, sin reservar.<br />Si estás en una sala, te lo llevamos.</p>
+              <div className="cf-entrega" role="radiogroup" aria-label="¿Cómo lo quieres?">
                 {([['llevar', 'Para llevar'], ['sala', 'A mi sala']] as const).map(([k, t]) => (
                   <button key={k} role="radio" aria-checked={entrega === k} className={`cf-radio ${entrega === k ? 'on' : ''}`} onClick={() => setEntrega(k)}><i />{t}</button>))}
               </div>
             </div>
-            <img className="hero-foto cf-foto" src="/cafe/postres.jpg" alt="Cheesecake con chocolate, pastel de zanahoria y tarta de manzana sobre platos negros" />
+            <img className="hero-foto cf-foto" src="/cafe/postres.jpg" alt="Cheesecake con chocolate, pastel de zanahoria y tarta sobre platos negros" />
           </div>
         </section>
 
@@ -104,9 +99,12 @@ export default function Cafe() {
         {n > 0 && <div className="cf-pedido" role="region" aria-label="Tu pedido"><div className="contenedor cf-pedido-in">
           <div className="cf-ped-txt"><span>{n} en tu pedido</span><small>{resumen.charAt(0).toUpperCase() + resumen.slice(1)}</small></div>
           <b className="cf-ped-total">{usd(total)}</b>
-          <button className="btn" onClick={() => setNota(true)}>Continuar</button></div>
-          {nota && <p className="cf-nota" role="status">Demostración: cerrar el pedido todavía no está diseñado y no se envía nada.</p>}</div>}
+          <button className="btn" onClick={() => setVer(true)}>Ver pedido</button></div></div>}
+        {deshacer && <div className="toast cf-toast" role="status">{deshacer.texto}<button className="enlace" onClick={deshacer.ok}>Deshacer</button></div>}
+        {opc && <Opciones key={opc.editar?.key ?? opc.p.id} p={opc.p} editar={opc.editar} onCerrar={() => setOpc(null)} />}
+        {ver && <TuPedido onCerrar={() => setVer(false)} onCambiar={l => { setVer(false); setOpc({ p: prodDe(l.id), editar: l }) }} />}
       </main>
+      </Acc.Provider>
       <Pie />
     </>
   )

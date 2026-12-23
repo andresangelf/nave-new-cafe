@@ -49,7 +49,7 @@ export function Encabezado({ reserva = false }: { reserva?: boolean }) {
       </div>
       {abierto && (
         <div className="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
-          <div className="menu-cab"><Logo /><span className="menu-cab-acc"><a className="icono" href={wa} target="_blank" rel="noreferrer" aria-label="Escribinos por WhatsApp"><MessageCircle size={22} /></a>
+          <div className="menu-cab"><Logo /><span className="menu-cab-acc"><a className="icono" href={wa} target="_blank" rel="noreferrer" aria-label="Escríbenos por WhatsApp"><MessageCircle size={22} /></a>
             <button className="icono" aria-label="Cerrar menú" onClick={() => setAbierto(false)}><X size={24} /></button></span></div>
           <nav className="menu-links">
             <a href="/#salas" onClick={() => setAbierto(false)}>Salas</a>
@@ -57,7 +57,7 @@ export function Encabezado({ reserva = false }: { reserva?: boolean }) {
             <a href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a>
             <button className="menu-tema" onClick={alternar}>{tema === 'claro' ? <Moon size={22} /> : <Sun size={22} />}{tema === 'claro' ? 'Modo oscuro' : 'Modo claro'}</button>
           </nav>
-          <a className="btn-borde menu-wa" href={wa} target="_blank" rel="noreferrer">Escribinos por WhatsApp</a>
+          <a className="btn-borde menu-wa" href={wa} target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a>
         </div>
       )}
     </header>

@@ -33,7 +33,7 @@ export default function Salas() {
         {cargando ? <SkResultados /> : (<>
           <h1 className="titulo-40"><span className="azul">{libres.length}</span> {libres.length === 1 ? 'sala libre' : 'salas libres'}</h1>
           <p className="suave">{largo(fromIso(fecha))}, de {hora(b.desde)} a {hora(b.desde + b.horas * 60)}, para {b.personas} {b.personas === 1 ? 'persona' : 'personas'}</p>
-          {libres.length === 0 && <div className="aviso"><b>Esa hora no tiene salas libres.</b> Probá con otra hora u otro día, o escribinos por WhatsApp al 2501 5032.</div>}
+          {libres.length === 0 && <div className="aviso"><b>Esa hora no tiene salas libres.</b> Prueba con otra hora u otro día, o escríbenos por WhatsApp al 2501 5032.</div>}
           <div className="grid-salas" style={{ marginTop: 32 }}>{lista.map(s => { const oc = s.id === forzada || ocupada(s, fecha, b.desde, b.horas, bloqueos, reservas), sig = oc ? horaLibre(s) : undefined; return (
             <article key={s.id} className={`tarjeta ${oc ? 'oc' : ''}`}>
               <button className="tarjeta-foto" onClick={() => ir(s)} aria-label={`Ver ${s.nombre}`}><img src={s.fotos[0]} alt={`Sala ${s.nombre}`} loading="lazy" /></button>

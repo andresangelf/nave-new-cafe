@@ -19,5 +19,5 @@ export const NEGOCIO = {
   telefono: '+503 2501 5032',
   horario: { lunesSabado: '7:00 a. m. a 7:00 p. m.', domingo: '7:00 a. m. a 6:00 p. m.' },
   cerrado: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'],
-  politica: 'Cancelar no tiene costo. Pagás en persona, antes de entrar.',
+  politica: 'Cancelar no tiene costo. Pagas en persona, antes de entrar.',
 }

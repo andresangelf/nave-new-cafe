@@ -64,7 +64,7 @@ export function Calendario() {
       </div></div></>) : (
       <Semana dia={dia} items={itemsDelDia} reservas={reservas} bloqueos={bloqueos} onDia={d => { setDia(d); setVista('dia') }} />)}
     <button className="btn grande-btn show-m" style={{ marginTop: 24 }} onClick={() => setAbierto(true)}>Bloquear salas</button>
-    <p className="panel-pie suave hide-m"><span>{vista === 'semana' ? 'Tocá un día para ver sus horas.' : 'Tocá una hora libre para reservar o bloquear.'}</span><span><Lock size={16} /> Próximo cierre: jueves 24 y viernes 25, todas las salas</span></p>
+    <p className="panel-pie suave hide-m"><span>{vista === 'semana' ? 'Toca un día para ver sus horas.' : 'Toca una hora libre para reservar o bloquear.'}</span><span><Lock size={16} /> Próximo cierre: jueves 24 y viernes 25, todas las salas</span></p>
     {abierto && <Bloquear onCerrar={() => setAbierto(false)} dia={f} />}
   </>)
 }

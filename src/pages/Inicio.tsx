@@ -46,8 +46,8 @@ export default function Inicio() {
           <div className="trama" aria-hidden><DotGrid /></div>
           <div className="contenedor hero-grid">
             <div className="hero-txt">
-              <h1 className="titulo-88">Reservá tu sala <span className="grad-texto">desde $15 la hora</span></h1>
-              <p className="suave">Sin crear cuenta. Pagás en el local.</p>
+              <h1 className="titulo-88">Reserva tu sala <span className="grad-texto">desde $15 la hora</span></h1>
+              <p className="suave">Sin crear cuenta. Pagas en el local.</p>
             </div>
             <img className="hero-foto hide-m" src={SALAS[3].fotos[0]} alt="Sala Artemis, con pared de ladrillo naranja y televisión" />
           </div>

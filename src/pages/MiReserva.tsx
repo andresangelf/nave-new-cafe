@@ -46,7 +46,7 @@ export default function MiReserva() {
         <div className="contenedor listo-grid mi-cancelada"><div>
           <h1 className="titulo-64">Tu reserva<br />quedó cancelada</h1>
           <p className="suave">{sala.nombre}, {largo(fromIso(r.fecha)).toLowerCase()}, {rango(r.desde, r.horas)}<br />No se te cobró nada.</p>
-          <div className="acciones"><Link className="btn" to="/">Reservar otra vez</Link><a className="enlace" href={wa} target="_blank" rel="noreferrer">¿Fue un error? Escribinos</a></div>
+          <div className="acciones"><Link className="btn" to="/">Reservar otra vez</Link><a className="enlace" href={wa} target="_blank" rel="noreferrer">¿Fue un error? Escríbenos</a></div>
         </div>{foto}</div></main><Pie /></>)
 
   return (
@@ -59,20 +59,20 @@ export default function MiReserva() {
           <Pase r={r} nombre={datos.nombre} referencia={ultima.ref} total={total} />
           <p className="suave dir-t">Dirección</p><p>{NEGOCIO.direccion}</p><a className="enlace" href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a>
           <div className="acciones"><button className="btn" onClick={abrirCambiar}>Cambiar día u hora</button><button className="btn sec" onClick={() => bajarIcs(ultima.ref, r.fecha, r.desde, r.horas, sala.nombre)}>Agregar al calendario</button><button className="enlace" onClick={() => setModal('cancelar')}>Cancelar reserva</button></div>
-          <p className="suave">Cancelar no tiene costo. Pagás en persona, antes de entrar.</p>
+          <p className="suave">Cancelar no tiene costo. Pagas en persona, antes de entrar.</p>
         </div>{foto}</div>
       </main>
       <Pie />
       {modal === 'cambiar' && <div className="drawer-fondo centro-modal" onClick={() => setModal(null)}><div className="modal cambiar-modal" role="dialog" aria-modal="true" aria-labelledby="cm-t" onClick={e => e.stopPropagation()}>
-        <div className="ho-cab"><h2 id="cm-t">Cambiá el día o la hora</h2><button className="icono" aria-label="Cerrar" onClick={() => setModal(null)}><X size={22} /></button></div>
-        <p className="suave">Tu hora actual sigue siendo tuya hasta que guardés el cambio.</p>
+        <div className="ho-cab"><h2 id="cm-t">Cambia el día o la hora</h2><button className="icono" aria-label="Cerrar" onClick={() => setModal(null)}><X size={22} /></button></div>
+        <p className="suave">Tu hora actual sigue siendo tuya hasta que guardes el cambio.</p>
         <SelectorFechaHora incrustado sala={sala} valor={nuevo} onChange={setNuevo} bloqueos={bloqueos} extra={otras} />
         <dl className="cm-resumen"><div><dt>Ahora</dt><dd>{corto(fromIso(r.fecha))}, {rango(r.desde, r.horas)}</dd></div><div><dt>Pasa a</dt><dd><b>{corto(fromIso(nuevo.fecha))}, {rango(nuevo.desde, nuevo.horas)}</b></dd></div></dl>
         <div className="cm-acc"><button className="btn" disabled={igual} onClick={guardar}>Guardar cambio</button><button className="btn sec" onClick={otrasSalas}>Ver otras salas</button></div>
       </div></div>}
       {modal === 'cancelar' && <div className="drawer-fondo centro-modal" onClick={() => setModal(null)}><div className="modal hora-ocupada" role="alertdialog" aria-modal="true" aria-labelledby="cc-t" onClick={e => e.stopPropagation()}>
-        <div className="ho-cab"><h2 id="cc-t">¿Cancelás tu reserva?</h2><button className="icono" aria-label="Cerrar" onClick={() => setModal(null)}><X size={22} /></button></div>
-        <p className="suave">{sala.nombre} queda libre para otra persona. No tiene costo. Si solo cambió tu horario, podés moverla.</p>
+        <div className="ho-cab"><h2 id="cc-t">¿Cancelas tu reserva?</h2><button className="icono" aria-label="Cerrar" onClick={() => setModal(null)}><X size={22} /></button></div>
+        <p className="suave">{sala.nombre} queda libre para otra persona. No tiene costo. Si solo cambió tu horario, puedes moverla.</p>
         <div className="ho-acc"><button className="btn" onClick={abrirCambiar}>Cambiar día u hora</button><button className="btn sec" onClick={() => { cancelarReserva(r.id); setModal(null) }}>Sí, cancelar la reserva</button></div>
       </div></div>}
     </>

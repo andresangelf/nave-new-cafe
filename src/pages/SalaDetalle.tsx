@@ -54,12 +54,12 @@ export default function SalaDetalle() {
               {abierto && <SelectorFechaHora sala={sala} valor={v} onChange={cambiar} bloqueos={bloqueos} extra={reservas} onCerrar={() => setAbierto(false)} />}
               <Select etiqueta="¿Cuántos son?" value={personas} onChange={e => setBusqueda({ ...b, fecha, personas: +e.target.value })}>{PERSONAS.filter(n => n <= sala.personas).map(n => <option key={n} value={n}>{n} {n === 1 ? 'persona' : 'personas'}</option>)}</Select>
               {!libre && <div className="aviso" role="alert"><TriangleAlert size={20} /><div><b>Esa hora se acaba de ocupar.</b>{' '}
-                {alt?.otraHora != null && <>Tenés libre a las {hora(alt.otraHora)}{alt.otraSala ? ', o ' : '.'}</>}
+                {alt?.otraHora != null && <>Tienes libre a las {hora(alt.otraHora)}{alt.otraSala ? ', o ' : '.'}</>}
                 {alt?.otraSala && <>la misma hora en <button className="enlace" onClick={() => nav(`/sala/${alt.otraSala!.id}`)}>{alt.otraSala.nombre}</button>.</>}
                 {alt?.otraHora != null && <> <button className="enlace" onClick={() => cambiar({ desde: alt.otraHora })}>Usar {hora(alt.otraHora)}</button></>}</div></div>}
               <div className="total hide-m"><span className="suave">{dur(v.horas).split(' · ')[0]} × ${sala.precioHora}</span><b>${total}</b></div>
               <button className="btn grande-btn hide-m" disabled={!libre} onClick={() => { setSala(sala.id); setBusqueda({ ...b, fecha, personas, horas: v.horas }); nav('/confirmar') }}>Reservar por ${total}</button>
-              <p className="suave centro hide-m">Sin crear cuenta. Pagás en el local.</p></>)}
+              <p className="suave centro hide-m">Sin crear cuenta. Pagas en el local.</p></>)}
           </aside>
         </div>
         <section className="incluye"><h2>Incluye</h2><ul>{INCLUYE.map(([I, t]) => <li key={t}><I size={22} />{t}</li>)}</ul></section>

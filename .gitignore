@@ -2,5 +2,4 @@ node_modules
 dist
 .vercel
 .env*
-public/fonts/*.woff2
 *.tsbuildinfo
