@@ -17,7 +17,7 @@ export default function CafePedido() {
   const [cuando, setCuando] = useState<'pronto' | 'hora'>(abierto ? 'pronto' : 'hora')
   const horas = useMemo(() => { const out: number[] = [], ini = abierto ? Math.ceil((ahora + 15) / 30) * 30 : APERTURA; for (let m = ini; m <= cierre(d0) - 15; m += 30) out.push(m); return out }, [abierto, ahora, d0])
   const [hSel, setHSel] = useState(horas[0] ?? APERTURA), [nombre, setNombre] = useState(''), [wa, setWa] = useState(''), [nota, setNota] = useState('')
-  const [fact, setFact] = useState(false), [f, setF] = useState({ nrc: '', correo: '', tel: '', nom: '', num: '' }), [err, setErr] = useState<Record<string, string>>({})
+  const [fact, setFact] = useState(false), [f, setF] = useState({ nrc: '', correo: '', tel: '', nom: '' }), [err, setErr] = useState<Record<string, string>>({})
   const [cod, setCod] = useState(salaRef), [sala2, setSala2] = useState<'inicio' | 'otra'>('inicio'), [hOtra, setHOtra] = useState(0)
   const res = entrega === 'sala' && ultima && cod.trim().toUpperCase() === ultima.ref ? ultima.reserva : null
   const sala = res ? SALAS.find(s => s.id === res.sala)! : null
@@ -30,7 +30,7 @@ export default function CafePedido() {
     if (nombre.trim().length < 2) e.nombre = 'Escribe tu nombre.'
     if (wa.replace(/\D/g, '').length < 8) e.wa = 'Escribe un WhatsApp válido.'
     if (entrega === 'sala' && !res) e.cod = 'No encontramos esa reserva. En esta demostración solo sirve la que acabas de hacer.'
-    if (fact) { if (!f.nrc.trim()) e.nrc = 'Falta el NRC.'; if (!/.+@.+\..+/.test(f.correo)) e.correo = 'Escribe un correo válido.'; if (f.tel.replace(/\D/g, '').length < 8) e.tel = 'Falta el teléfono.'; if (!f.nom.trim()) e.nom = 'Falta el nombre.'; if (!f.num.trim()) e.num = 'Falta el número.' }
+    if (fact) { if (!f.nrc.trim()) e.nrc = 'Falta el NRC.'; if (!/.+@.+\..+/.test(f.correo)) e.correo = 'Escribe un correo válido.'; if (f.tel.replace(/\D/g, '').length < 8) e.tel = 'Falta el teléfono.'; if (!f.nom.trim()) e.nom = 'Falta el nombre.' }
     setErr(e); if (Object.keys(e).length) return
     confirmar({ ref: 'NC' + String(Math.floor(1000 + Math.random() * 9000)), nombre: nombre.trim(), whatsapp: wa, entrega, hora: horaFinal, dia, sala: sala?.nombre, salaCod: sala?.codigo, lineas, total, estado: 'recibido', diaCorto: corto(fd) })
     nav('/cafe/pedido/listo')
@@ -61,7 +61,7 @@ export default function CafePedido() {
             <div className="dos">{campo('Nombre', nombre, setNombre, 'nombre')}{campo('WhatsApp', wa, setWa, 'wa', 'tel')}</div>
             <label className="campo"><span>Nota para la barra, opcional</span><input value={nota} onChange={e => setNota(e.target.value)} placeholder="Por ejemplo, sin azúcar" /></label>
             <label className={`check-caja ${fact ? 'on' : ''}`}><input type="checkbox" checked={fact} onChange={e => setFact(e.target.checked)} /><Check />Necesito factura a nombre de mi empresa</label>
-            {fact && <div className="dos">{campo('NRC', f.nrc, v => setF({ ...f, nrc: v }), 'nrc')}{campo('Correo', f.correo, v => setF({ ...f, correo: v }), 'correo', 'email')}{campo('Teléfono', f.tel, v => setF({ ...f, tel: v }), 'tel', 'tel')}{campo('Nombre', f.nom, v => setF({ ...f, nom: v }), 'nom')}{campo('Número', f.num, v => setF({ ...f, num: v }), 'num')}</div>}
+            {fact && <div className="dos">{campo('NRC', f.nrc, v => setF({ ...f, nrc: v }), 'nrc')}{campo('Nombre', f.nom, v => setF({ ...f, nom: v }), 'nom')}{campo('Correo', f.correo, v => setF({ ...f, correo: v }), 'correo', 'email')}{campo('Teléfono', f.tel, v => setF({ ...f, tel: v }), 'tel', 'tel')}</div>}
             <h2>Antes de confirmar</h2>
             <p className="suave">{entrega === 'llevar' ? 'Lo pagas en la barra, al recogerlo. Puedes cancelarlo sin costo antes de que lo preparemos.' : 'Lo pagas en el local, junto con la sala. Puedes cambiarlo o cancelarlo sin costo.'}</p>
             <p className="suave chico-t">Esto es una demostración: no se envía ningún pedido ni mensaje.</p>
