@@ -75,11 +75,12 @@ export default function CafePedido() {
             <p className="muted">{entrega === 'llevar' ? (esHoy ? `Hoy, ${largo(d0).toLowerCase()}` : `Mañana, ${largo(d0).toLowerCase()}`) : dia}</p>
             {lineas.map(l => <div className="cf-res-l" key={l.key}><span>{l.cant} {l.nombre}{l.detalle && <small>{l.detalle}</small>}</span><b>{usd(l.unit * l.cant)}</b></div>)}
             <div className="cf-res-t"><span className="muted">Total</span><b>{usd(total)}</b></div>
-            <button className="btn grande-btn" onClick={enviar}>Confirmar pedido</button>
-            <p className="muted chico-t">{entrega === 'llevar' ? 'Pagas en la barra, al recogerlo.' : 'Pagas en el local, junto con la sala.'}</p>
+            <button className="btn grande-btn cf-res-btn" onClick={enviar}>Confirmar pedido</button>
+            <p className="muted chico-t cf-res-nota">{entrega === 'llevar' ? 'Pagas en la barra, al recogerlo.' : 'Pagas en el local, junto con la sala.'}</p>
           </aside>
         </div>
-      </div></main>
+      </div>
+      <div className="cf-barra-m show-m"><div><b>{usd(total)}</b><small>{entrega === 'llevar' ? 'En la barra' : 'Con la sala'}</small></div><button className="btn" onClick={enviar}>Confirmar</button></div></main>
       <Pie />
     </>
   )

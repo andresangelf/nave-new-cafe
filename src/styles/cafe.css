@@ -88,3 +88,8 @@
 @media(max-width:900px){.cf-conf-grid{grid-template-columns:1fr}.cf-res{position:static;order:-1}.cf-form .dos{grid-template-columns:1fr 1fr;gap:12px}.cf-dr .drawer-top,.cf-dr-cuerpo,.cf-dr-pie,.cf-lineas{padding-left:20px;padding-right:20px}.cf-mas-algo{margin:20px}.cf-toast{bottom:96px;width:calc(100% - 32px)}}
 @media(max-width:760px){.cf-fila{grid-template-columns:1fr auto 96px;column-gap:4px}.cf-precios{grid-auto-columns:56px;font-size:16px}.cf-precios.dos{grid-auto-columns:64px}.cf-nom{min-width:0;font-size:17px}.cf-ctrl{gap:2px}.cf-ctrl .cf-mas,.cf-cant .cf-mas{width:30px;height:30px}.cf-n{min-width:30px;height:30px}}
 @media(max-width:760px){.cf-fila{column-gap:10px}.cf-nom{font-size:16px}.cf-precios{grid-auto-columns:52px;font-size:15px;letter-spacing:.06em}.cf-precios.dos{grid-auto-columns:60px}}
+.cf-conf h1{font-size:48px;letter-spacing:-.03em;line-height:1.05}.cf-form h2{font-size:24px}
+@media(max-width:900px){.cf-conf h1{font-size:36px}}
+.cf-barra-m{display:none}
+@media(max-width:900px){.cf-res img,.cf-res-btn,.cf-res-nota{display:none}.cf-conf{padding-bottom:120px}.cf-form .dos:has(input[name=cuando]){grid-template-columns:1fr}
+.cf-barra-m{display:flex;position:sticky;bottom:0;z-index:25;align-items:center;gap:16px;padding:14px 20px;background:var(--surface);border-top:1px solid var(--line)}.cf-barra-m div{display:grid}.cf-barra-m b{font-size:26px;font-weight:500}.cf-barra-m small{color:var(--ink-muted);font-size:14px}.cf-barra-m .btn{flex:1}}
