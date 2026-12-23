@@ -5,7 +5,7 @@ import { minutosAhora } from './fechas'
 /** Pedido de Café (Figma 1253 y 1254). Todo es demostración: confirmar no envía nada. */
 export const LECHES = ['Regular', 'Avena', 'Almendra', 'Soya'], JARABES = ['Vainilla', 'Caramelo', 'Avellana']
 export const EXTRA_LECHE = 0.75, EXTRA_JARABE = 0.5, EXTRA_SHOT = 0.75
-// Opciones por bebida: por confirmar con la barra (nota 1256:14735).
+// Opciones por bebida: confirmadas por Ángel (23 dic): leche vegetal en bebidas con leche, jarabe en todas, shot en las de café.
 const CON_LECHE = ['cappuccino', 'latte', 'latte-sab', 'mocha', 'choco', 'chai', 'matcha', 'frappe', 'frappe-sab', 'iced-latte', 'iced-latte-sab', 'iced-mocha']
 const CON_CAFE = ['americano', 'cappuccino', 'latte', 'latte-sab', 'mocha', 'frappe', 'frappe-sab', 'iced-coffee', 'iced-latte', 'iced-latte-sab', 'iced-mocha', 'coldbrew']
 const SABORIZADAS = ['latte-sab', 'frappe-sab', 'iced-latte-sab']

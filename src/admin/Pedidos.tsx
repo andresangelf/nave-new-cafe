@@ -21,11 +21,11 @@ export function Pedidos() {
   const defs: [typeof tab, string, string][] = [['recibido', 'Recibidos', 'Recibidos'], ['preparando', 'En preparación', 'En curso'], ['listo', 'Listos', 'Listos']]
   const accion = (p: PedidoEq) => {
     if (p.estado === 'listo') return <button className="btn sec chico" onClick={() => { avanzar(p.id); setToast('Entregado. Demostración: no se cobró nada.') }}>Entregado y pagó {usd(totalEq(p))}</button>
-    return <button className={`btn chico ${p.id === urgente ? '' : 'sec'}`} onClick={() => { avanzar(p.id); if (p.estado === 'preparando') setToast('Marcado como listo. Demostración: no se envió ningún aviso por WhatsApp.') }}>{BTN[p.estado as 'recibido' | 'preparando']}</button>
+    return <button className={`btn chico ${p.id === urgente ? '' : 'sec'}`} onClick={() => { avanzar(p.id); if (p.estado === 'preparando') setToast('Marcado como listo. El sistema no avisa al cliente: escríbele tú por WhatsApp.') }}>{BTN[p.estado as 'recibido' | 'preparando']}</button>
   }
   const tarjeta = (p: PedidoEq) => (
     <li key={p.id} className="ped-card">
-      <div className="ped-top"><b className="mono ped-hora">{hora(p.para, false)}</b><span className="suave">{p.estado === 'listo' ? `Avisado a las ${hora(p.avisado ?? ahora, false)}` : enMin(p.para - ahora)}</span></div>
+      <div className="ped-top"><b className="mono ped-hora">{hora(p.para, false)}</b><span className="suave">{p.estado === 'listo' ? `Listo a las ${hora(p.avisado ?? ahora, false)}` : enMin(p.para - ahora)}</span></div>
       <div className="ped-nom"><span>{p.cliente}</span><b>{usd(totalEq(p))}</b></div><p className="suave">{p.donde}</p>
       <ul className="ped-items">{p.items.map((i, k) => <li key={k}>{i.txt}</li>)}{p.nota && <li className="suave">Nota: {p.nota.charAt(0).toLowerCase() + p.nota.slice(1)}</li>}</ul>
       <div className="ped-acc">{accion(p)}<button className="enlace" onClick={() => setVer(p.id)}>Ver detalle</button></div>
@@ -45,7 +45,7 @@ export function Pedidos() {
       {abierto.nota && <><p className="h-s">Nota</p><p className="suave">{abierto.nota.replace(/^./, c => c.toUpperCase())}.</p></>}
       {abierto.estado !== 'entregado' && abierto.estado !== 'cancelado' && <>
         <button className="btn grande-btn" style={{ marginBottom: 12 }} onClick={() => { avanzar(abierto.id); setVer(null) }}>{abierto.estado === 'listo' ? `Entregado y pagó ${usd(totalEq(abierto))}` : BTN[abierto.estado as 'recibido' | 'preparando']}</button>
-        <button className="btn sec grande-btn" style={{ marginBottom: 12 }} onClick={() => setToast('Demostración: no se envía ningún mensaje.')}>Escribir por WhatsApp</button>
+        <button className="btn sec grande-btn" style={{ marginBottom: 12 }} onClick={() => setToast('Demostración: aquí se abriría tu WhatsApp. El sistema no envía nada solo.')}>Escribir por WhatsApp</button>
         <button className="btn sec grande-btn" onClick={() => { cancelarEq(abierto.id); setVer(null); setToast('Pedido cancelado. Demostración: no se avisó a nadie.') }}>Cancelar el pedido</button></>}
     </Panel>}
     {ago && <Agotado actuales={agotados} onGuardar={a => { setAgotados(a); setAgo(false); setToast('Guardado. Lo marcado sale en gris en el menú.') }} onCerrar={() => setAgo(false)} />}

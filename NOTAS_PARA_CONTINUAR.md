@@ -18,3 +18,8 @@ Repo: `andresangelf/nave-new-cafe` (público). Vercel despliega solo con cada pu
 1. `npm install && npm run build`; `npx vite preview --port 4173` para probar. `?tema=oscuro` fuerza el modo oscuro.
 2. Pide al hilo de Figma las pantallas nuevas, léelas con el MCP de Figma y programa solo lo diseñado. No inventes datos ni mensajes reales.
 3. Commits con `git -c user.name=Claude -c user.email=noreply@anthropic.com`, sin secretos ni tokens.
+
+## Decisiones cerradas (23 dic, Ángel)
+- Pago: lo que es para llevar se paga al recoger; lo que va a la sala se cobra junto con la reserva.
+- Aviso de «listo»: lo hace el equipo a mano por WhatsApp; el sistema NO envía nada. Ningún texto debe sugerir un aviso automático.
+- Extras: leche vegetal en bebidas con leche, jarabe en todas, shot extra en las de café (reglas de `src/lib/pedido.tsx`).
