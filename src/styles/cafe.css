@@ -93,3 +93,4 @@
 .cf-barra-m{display:none}
 @media(max-width:900px){.cf-res img,.cf-res-btn,.cf-res-nota{display:none}.cf-conf{padding-bottom:120px}.cf-form .dos:has(input[name=cuando]){grid-template-columns:1fr}
 .cf-barra-m{display:flex;position:sticky;bottom:0;z-index:25;align-items:center;gap:16px;padding:14px 20px;background:var(--surface);border-top:1px solid var(--line)}.cf-barra-m div{display:grid}.cf-barra-m b{font-size:26px;font-weight:500}.cf-barra-m small{color:var(--ink-muted);font-size:14px}.cf-barra-m .btn{flex:1}}
+.cf-sala-aviso{margin:0 auto;padding:16px 0 0;font-size:16px}

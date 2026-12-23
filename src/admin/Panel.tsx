@@ -7,22 +7,23 @@ import { BotonTema, Logo } from '../components/Chrome'
 import { DemoBanner } from '../components/DemoBanner'
 import { Cargando, Sk } from '../components/Skeleton'
 import { SALAS } from '../data/salas'
+import { usePedido } from '../lib/pedido'
 import { useApp } from '../lib/store'
 import { reservasDelDia, type Bloqueo, type Reserva } from '../lib/demo'
 import { corto, dur, fromIso, hora, iso, largo, hoy, minutosAhora, esHoy } from '../lib/fechas'
 import { useCarga } from '../hooks/useCarga'
 
 export function PanelLayout({ rol }: { rol: 'Admin' | 'Host' }) {
-  const { casos } = useApp(), sin = casos.filter(c => c.estado === 'sin atender').length
-  const links = rol === 'Admin' ? [['/admin', 'Calendario'], ['/admin/reservas', 'Reservas'], ['/admin/casos', 'Casos'], ['/admin/bloqueos', 'Bloqueos'], ['/admin/salas', 'Salas'], ['/admin/cafe', 'Café'], ['/admin/equipo', 'Equipo'], ['/admin/mas', 'Más']] : [['/host', 'Hoy'], ['/host/calendario', 'Calendario'], ['/host/casos', 'Casos'], ['/host/bloqueos', 'Bloqueos']]
-  const marca = (t: string) => t === 'Casos' && sin > 0 ? <>Casos <i className="punto" aria-hidden /> {sin}</> : t
+  const { casos } = useApp(), { pedidos } = usePedido(), sin = casos.filter(c => c.estado === 'sin atender').length, nuevos = pedidos.filter(p => p.estado === 'recibido').length
+  const links = rol === 'Admin' ? [['/admin', 'Calendario'], ['/admin/reservas', 'Reservas'], ['/admin/pedidos', 'Pedidos'], ['/admin/casos', 'Casos'], ['/admin/bloqueos', 'Bloqueos'], ['/admin/salas', 'Salas'], ['/admin/cafe', 'Café'], ['/admin/equipo', 'Equipo'], ['/admin/mas', 'Más']] : [['/host', 'Hoy'], ['/host/pedidos', 'Pedidos'], ['/host/calendario', 'Calendario'], ['/host/casos', 'Casos'], ['/host/bloqueos', 'Bloqueos']]
+  const marca = (t: string) => { const n = t === 'Casos' ? sin : t === 'Pedidos' ? nuevos : 0; return n > 0 ? <>{t} <i className="punto" aria-hidden /> {n}</> : t }
   const [menu, setMenu] = useState(false)
   return (<>
     <DemoBanner />
     <header className="enc"><div className="contenedor enc-fila">
       <Logo extra={rol.toUpperCase()} />
       <nav className="enc-nav panel-nav" aria-label={`Panel de ${rol}`}>{links.map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => (isActive ? 'activo' : '')}>{marca(t)}</NavLink>)}<BotonTema /><Link to="/">Salir</Link></nav>
-      <span className="enc-tema-m"><BotonTema /></span><button className="icono enc-menu menu-con-punto" aria-label={sin > 0 ? `Menú, ${sin} casos sin atender` : 'Menú'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={24} /> : <Menu size={24} />}{sin > 0 && !menu && <i className="punto fijo" aria-hidden />}</button>
+      <span className="enc-tema-m"><BotonTema /></span><button className="icono enc-menu menu-con-punto" aria-label={sin + nuevos > 0 ? `Menú, ${sin} casos y ${nuevos} pedidos sin atender` : 'Menú'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={24} /> : <Menu size={24} />}{sin + nuevos > 0 && !menu && <i className="punto fijo" aria-hidden />}</button>
     </div>{menu && <div className="menu-movil">{links.map(([to, t]) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}>{marca(t)}</NavLink>)}<Link to="/">Salir</Link></div>}</header>
     <main className="contenedor panel"><Outlet /></main>
   </>)

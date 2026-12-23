@@ -58,7 +58,7 @@ export default function MiReserva() {
           <p className="suave">{largo(fromIso(r.fecha))}, {rango(r.desde, r.horas)}</p>
           <Pase r={r} nombre={datos.nombre} referencia={ultima.ref} total={total} />
           <p className="suave dir-t">Dirección</p><p>{NEGOCIO.direccion}</p><a className="enlace" href={NEGOCIO.mapa} target="_blank" rel="noreferrer">Cómo llegar</a>
-          <div className="acciones"><button className="btn" onClick={abrirCambiar}>Cambiar día u hora</button><button className="btn sec" onClick={() => bajarIcs(ultima.ref, r.fecha, r.desde, r.horas, sala.nombre)}>Agregar al calendario</button><button className="enlace" onClick={() => setModal('cancelar')}>Cancelar reserva</button></div>
+          <div className="acciones"><button className="btn" onClick={abrirCambiar}>Cambiar día u hora</button><Link className="btn sec" to={`/cafe?sala=${ultima.ref}`}>Pedir algo de la barra</Link><button className="btn sec" onClick={() => bajarIcs(ultima.ref, r.fecha, r.desde, r.horas, sala.nombre)}>Agregar al calendario</button><button className="enlace" onClick={() => setModal('cancelar')}>Cancelar reserva</button></div>
           <p className="suave">Cancelar no tiene costo. Pagas en persona, antes de entrar.</p>
         </div>{foto}</div>
       </main>

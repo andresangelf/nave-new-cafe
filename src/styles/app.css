@@ -288,3 +288,13 @@ svg.lucide{stroke-width:1.75}
 .cafe-fila.cerrado{grid-template-columns:110px 1fr auto}.cafe-fila.cerrado span{white-space:nowrap}.cafe-fila{padding:20px 0}}
 @media(max-width:760px){.drawer .dos{grid-template-columns:1fr 1fr;gap:12px}.drawer .tres{grid-template-columns:repeat(3,1fr);gap:8px}.drawer .opcion{padding:0 4px;font-size:15px}.drawer .radios-salas{grid-template-columns:1fr 1fr}.drawer .radios-salas .radio{padding:10px;font-size:14px}}
 :root[data-tema='oscuro'] .drawer .resumen-bloq.cal-fondo{background:#012436 !important}
+.pase-linea{position:relative}.pase-pista{display:block;position:relative;height:18px;width:100%;border-top:2px dotted var(--on-dark-muted);margin:9px 0 6px}.pase-pista svg{position:absolute;top:-11px;transform:translateX(-50%);background:#012436;padding:0 2px;transition:left .4s}
+/* Pedidos de Café para el equipo */
+.ped-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px;align-items:start}.ped-cols h2{font-size:24px;font-weight:500;letter-spacing:-.02em;padding-bottom:16px;border-bottom:1px solid var(--line);margin:0}.ped-cols h2 span{font-size:20px;margin-left:6px}.ped-cols ul{list-style:none;margin:0;padding:0}
+.ped-card{padding:24px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}.ped-top{display:flex;justify-content:space-between;align-items:baseline}.ped-hora{font-size:30px;font-weight:700;letter-spacing:.08em}
+.ped-nom{display:flex;justify-content:space-between;font-size:18px;margin-top:8px}.ped-nom b{font-weight:400}.ped-items{margin:12px 0 4px!important;display:grid;gap:4px}.ped-acc{display:flex;gap:20px;align-items:center;margin-top:12px}
+.ped-ago{list-style:none;margin:20px 0 24px;padding:0}.ped-ago .check-caja{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:14px 0}.ped-ago .check-caja.on{border-width:0 0 1px}
+@media(max-width:760px){.ped-cols{grid-template-columns:1fr}.ped-cols section{display:none}.ped-cols section.on{display:block}.ped-cols h2{display:none}.ped-acc .btn{flex:1;min-height:56px;font-size:17px}.ped-hora{font-size:34px}.hide-m{display:none!important}}
+:root[data-tema='oscuro'] .drawer .resumen-bloq.cal-fondo{background:#00131d !important}
+.ped-tabs{display:none!important}@media(max-width:760px){.ped-tabs{display:grid!important;margin-bottom:8px}}
+.confirmar .fac{margin:8px 0 16px}

@@ -10,7 +10,7 @@ Repo: `andresangelf/nave-new-cafe` (público). Vercel despliega solo con cada pu
 
 ## Qué falta
 - Comparar con Figma, pixel a pixel, anchos de columna de tablas y el pedido en oscuro y celular.
-- Pedido: estados «En preparación» y «Listo» (hoy solo «Recibido» y «Cancelado»), «Agotado» sin productos marcados, «Quiero pedir algo de la barra» desde el paso 3 y enlace desde Mi reserva (`/cafe?sala=CÓDIGO`).
+- Pedido: el código de reserva solo se reconoce para la reserva de esta sesión (demo); estados de pedido ya en `src/admin/Pedidos.tsx`.
 - Segunda tanda de funciones (`funciones_que_faltan.md` en nave-contexto): no está diseñada en Figma todavía.
 - Datos reales: no hay base de datos; todo sale de `src/lib/demo.ts` y `src/lib/store.tsx`.
 

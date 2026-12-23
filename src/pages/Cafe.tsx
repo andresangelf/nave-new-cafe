@@ -1,27 +1,28 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Minus, Plus } from 'lucide-react'
 import { Encabezado, Pie } from '../components/Chrome'
 import { DotGrid } from '../components/DotGrid'
 import { PESTANAS, SECCIONES, usd, type Producto, type Seccion } from '../data/cafe'
 import '../styles/cafe.css'
 import { Cantidad, Opciones, TuPedido } from '../components/PedidoPaneles'
+import { useApp } from '../lib/store'
 import { opcionesDe, usePedido, type Linea } from '../lib/pedido'
 const sec = (id: string) => SECCIONES.find(s => s.id === id)!
 
 function Fila({ it }: { it: Producto }) {
-  const { lineas, agregar, sumar } = usePedido(), { abrir, verPedido } = useContext(Acc)
+  const { lineas, agregar, sumar, agotados } = usePedido(), { abrir, verPedido } = useContext(Acc), agot = it.agotado || agotados.includes(it.id)
   const mias = lineas.filter(l => l.id === it.id), cant = mias.reduce((a, l) => a + l.cant, 0), doble = it.precios.length === 2
   const unica = mias.length === 1 ? mias[0] : null
   const mas = () => (doble ? abrir(it) : agregar(it, null))
   const menos = () => (mias.length > 1 ? verPedido() : sumar(mias[0].key, -1))
   return (
-    <li className={`cf-fila ${it.agotado ? 'agotado' : ''} ${unica?.opc ? 'en-ped' : ''}`}>
-      <div className="cf-nom"><span>{it.nombre}</span>{it.agotado ? <small>Agotado</small> : it.nota && <small>{it.nota}</small>}
+    <li className={`cf-fila ${agot ? 'agotado' : ''} ${unica?.opc ? 'en-ped' : ''}`}>
+      <div className="cf-nom"><span>{it.nombre}</span>{agot ? <small>Agotado</small> : it.nota && <small>{it.nota}</small>}
         {unica?.detalle && <small className="cf-det">{unica.detalle}</small>}</div>
       <div className={`cf-precios ${doble ? 'dos' : ''}`}>{it.precios.map((x, i) => <b key={i} className="mono">{it.extra ? '+' : ''}{usd(x)}</b>)}</div>
       {unica?.opc && <b className="cf-elegido mono">{usd(unica.unit)}</b>}
-      {it.extra || it.agotado ? <span className="cf-mas vacio" /> : <span className="cf-ctrl">
+      {it.extra || agot ? <span className="cf-mas vacio" /> : <span className="cf-ctrl">
         {cant > 0 && <><button className="cf-mas" onClick={menos} aria-label={`Quitar uno de ${it.nombre}`}><Minus size={18} /></button><b className="cf-n mono" aria-live="polite">{cant}</b></>}
         <button className="cf-mas" onClick={mas} aria-label={`Agregar ${it.nombre}`}><Plus size={22} /></button></span>}
     </li>
@@ -40,7 +41,7 @@ function Bloque({ s }: { s: Seccion }) {
 }
 
 export default function Cafe() {
-  const { entrega, setEntrega, n, total, lineas, deshacer, limpiarAviso, setSalaRef } = usePedido()
+  const { entrega, setEntrega, n, total, lineas, deshacer, limpiarAviso, setSalaRef } = usePedido(), { ultima } = useApp()
   const [activa, setActiva] = useState('esp'), [opc, setOpc] = useState<{ p: Producto; editar?: Linea } | null>(null), [ver, setVer] = useState(false)
   const [params] = useSearchParams()
   useEffect(() => { const r = params.get('sala'); if (r) { setSalaRef(r); setEntrega('sala') } }, [params, setSalaRef, setEntrega])
@@ -76,6 +77,7 @@ export default function Cafe() {
           </div>
         </section>
 
+        {ultima && params.get('sala') === ultima.ref && <p className="cf-sala-aviso contenedor">Tu reserva ya quedó lista. Este pedido va a tu sala. <Link to="/listo" className="enlace">Ver mi reserva</Link></p>}
         <nav className="cf-tabs" aria-label="Categorías del menú"><div className="contenedor cf-tabs-in">
           {PESTANAS.map(t => <button key={t.seccion} className={activa === t.seccion || (t.seccion === 'ccf' && activa === 'scf') || (t.seccion === 'snk' && activa === 'pan') ? 'on' : ''} onClick={() => ir(t.seccion)}>{t.etiqueta}</button>)}
         </div></nav>
