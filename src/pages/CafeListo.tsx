@@ -26,7 +26,7 @@ export default function CafeListo() {
         <div className="contenedor listo-grid">
           <div>
             <h1 className="titulo-64">{cancelado ? <>Pedido cancelado.<br />Sin costo.</> : eq === 'listo' ? <>{nombre}, tu pedido<br />está listo.</> : <>Listo, {nombre}.<br />Te esperamos.</>}</h1>
-            <p className="suave">Esto es una demostración: no se envió ningún pedido ni mensaje.</p>
+            <p className="suave">Esto es una demostración: no se envió ningún pedido ni mensaje.</p>{!cancelado && eq !== "listo" && <p className="suave">Aquí ves cuándo está listo.</p>}
             {!cancelado && <div className="pase pase-pedido" aria-label={`Pase de pedido ${h.ref}`}>
               <div className="pase-cuerpo">
                 <div className="pase-top"><svg className="pase-logo" width="125" height="16" viewBox={LOGO_VIEWBOX} aria-label="NAVE Café" dangerouslySetInnerHTML={{ __html: LOGO_PATHS }} /><span className="eyebrow">Pedido</span></div>
